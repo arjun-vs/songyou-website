@@ -15,9 +15,9 @@ export type Release = {
   notes: string[];
   /**
    * Where the APK is stored. Either a Google Drive file shared as "Anyone with the link",
-   * given by its file id, or a GitHub release in RELEASES_REPO tagged v<version>.
+   * given by its share link or file id, or a GitHub release in RELEASES_REPO tagged v<version>.
    */
-  storage: { googleDriveId: string } | { github: true };
+  storage: { googleDrive: string } | { github: true };
 };
 
 export const releases: Release[] = [
@@ -27,8 +27,8 @@ export const releases: Release[] = [
     sizeBytes: 102_971_097,
     releasedOn: "2026-12-28",
     minAndroid: "Android 8.0 or newer",
-    // Paste the Drive file id here: the part between /d/ and /view in the share link.
-    storage: { googleDriveId: process.env.APK_DRIVE_ID_0_1_0 || "19C9kxewiH6tLRbspS1MrhuCSHsNqDCGn" },
+    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
+    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
     notes: [
       "First release of SongYou.",
       "Home built around you: your mix, moods, and songs picked from what you played last.",
@@ -52,13 +52,20 @@ export function findRelease(version: string) {
 
 /** Where the APK file actually lives. Only the download route sends people here. */
 export function assetUrl(release: Release): string | null {
-  if ("googleDriveId" in release.storage) {
-    const id = release.storage.googleDriveId.trim();
-    if (!/^[A-Za-z0-9_-]{20,}$/.test(id)) return null;
+  if ("googleDrive" in release.storage) {
+    const id = driveFileId(release.storage.googleDrive);
+    if (!id) return null;
     // confirm=t skips Drive's "can't scan large files for viruses" page, so the download starts at once.
     return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
   }
   return `https://github.com/${releasesRepo}/releases/download/v${release.version}/${release.apkFile}`;
+}
+
+/** The file id from a Drive share link (".../file/d/<id>/view", "...?id=<id>") or a bare id. */
+export function driveFileId(linkOrId: string): string | null {
+  const text = linkOrId.trim();
+  const id = text.match(/\/d\/([A-Za-z0-9_-]+)/)?.[1] ?? text.match(/[?&]id=([A-Za-z0-9_-]+)/)?.[1] ?? text;
+  return /^[A-Za-z0-9_-]{20,}$/.test(id) ? id : null;
 }
 
 export function formatSize(bytes: number) {
