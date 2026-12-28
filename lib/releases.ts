@@ -13,6 +13,8 @@ export type Release = {
   releasedOn: string;
   minAndroid: string;
   notes: string[];
+  /** SHA-256 of the APK file, lowercase hex. The app checks it before installing an update. */
+  sha256: string;
   /**
    * Where the APK is stored. Either a Google Drive file shared as "Anyone with the link",
    * given by its share link or file id, or a GitHub release in RELEASES_REPO tagged v<version>.
@@ -25,6 +27,7 @@ export const releases: Release[] = [
     version: "0.1.0",
     apkFile: "SongYou-v0.1.0.apk",
     sizeBytes: 102_971_097,
+    sha256: "ab0096f333a68124617baafc13193efcb363bf3ed77bf91800b8db09f5200e24",
     releasedOn: "2026-12-28",
     minAndroid: "Android 8.0 or newer",
     // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.

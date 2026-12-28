@@ -57,10 +57,11 @@ The site refuses to start in production without `DATABASE_URL`, so data is never
 1. Upload the new APK to Google Drive and share it as **Anyone with the link can view**.
 2. In Vercel, project **songyou**, **Settings, Environment Variables**: edit `APK_DRIVE_LINK` and paste the new share link.
 3. **Deployments**: open the latest one, **Redeploy**. The Download button now gets the new file.
+4. If the file changed, also update its `sizeBytes` and `sha256` in `lib/releases.ts` (run `sha256sum` on the APK) and push. The app's in-app update refuses a file whose size or checksum doesn't match.
 
 **New version** (new number, size or notes):
 
-1. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, date, notes, and `storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" }`.
+1. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, SHA-256 (`sha256sum` of the APK), date, notes, and `storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" }`.
 2. Give the release below it its own Drive link in place of `process.env.APK_DRIVE_LINK`, so older versions keep working.
 3. Update `APK_DRIVE_LINK` in Vercel as above, then push: Vercel deploys on its own.
 
@@ -75,6 +76,3 @@ Releases can also be hosted on a public GitHub repository's Releases (set `stora
 - Bots are not counted. The analytics endpoint only accepts the site's own pages and refuses requests from other sites.
 - Payments for "Buy me a coffee" go through the visitor's own UPI app; the site never sees them.
 
-## Licence
-
-GNU General Public License v3, like the app.

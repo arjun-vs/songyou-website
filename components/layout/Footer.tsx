@@ -29,7 +29,7 @@ export default function Footer() {
           <CoffeeButton compact className="-ml-4 md:ml-0 md:-mr-4" />
         </div>
       </div>
-      <p className="border-t border-line px-5 py-6 text-center text-xs text-muted">© {new Date().getFullYear()} SongYou. Free and open source under the GNU GPL v3.</p>
+      <p className="border-t border-line px-5 py-6 text-center text-xs text-muted">© {new Date().getFullYear()} SongYou. Free to download and use.</p>
     </footer>
   );
 }

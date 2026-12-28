@@ -18,7 +18,7 @@ const about = {
   ],
   maker: [
     "SongYou is made by Arjun, an independent developer in India, who wanted a music player that felt personal, looked good, and ran smoothly even on older phones.",
-    "It is free and open source. It started as a fork of the open-source Melo app and has been rebuilt with its own design, its own name and its own ideas.",
+    "It is free to use, with no ads. It grew out of the open-source Melo app and has been rebuilt with its own design, its own name and its own ideas.",
   ],
 };
 
@@ -70,7 +70,7 @@ export default function AboutPage() {
         <section id="terms" className="scroll-mt-28 border-t border-line pt-16">
           <h2 className="text-2xl font-extrabold">Terms</h2>
           <div className="mt-5 space-y-4 leading-relaxed text-muted">
-            <p>SongYou is free software under the GNU General Public License v3. It is provided as is, without warranty of any kind.</p>
+            <p>SongYou is free to download and use. It is provided as is, without warranty of any kind.</p>
             <p>Music you play through SongYou comes from the services and files you choose. Use them within their terms and the law where you live.</p>
             <p>Download SongYou only from this site. Copies from anywhere else may have been changed.</p>
           </div>
