@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { Button } from "@/components/shared/Button";
 import { Reveal } from "@/components/shared/Reveal";
+import Counts from "@/components/shared/Counts";
 import { assetUrl, latestRelease, formatSize } from "@/lib/releases";
 
 export default function DownloadCTA() {
@@ -16,6 +17,7 @@ export default function DownloadCTA() {
           Free to download. Made with love from Kerala.
           {release && <> <span aria-hidden>·</span> v{release.version} <span aria-hidden>·</span> {formatSize(release.sizeBytes)}</>}
         </p>
+        <Counts className="mt-6" />
       </Reveal>
     </section>
   );

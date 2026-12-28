@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Download } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/shared/Button";
+import Counts from "@/components/shared/Counts";
 import { site } from "@/lib/config";
 import { assetUrl, formatDate, formatSize, type Release } from "@/lib/releases";
 
@@ -26,6 +27,7 @@ export default function DownloadCard({ release }: { release: Release }) {
           </div>
         ))}
       </dl>
+      <Counts className="mt-8" />
       <div className="mt-10">
         {assetUrl(release) ? (
           <Button href="/api/download" className="min-h-14 px-10 text-base"><Download className="h-5 w-5" aria-hidden /> Download APK</Button>

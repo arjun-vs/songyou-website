@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/download" },
 };
 
+// The visitor and download counts refresh every five minutes.
+export const revalidate = 300;
+
 export default function DownloadPage() {
   const latest = latestRelease();
   if (!latest) {

@@ -24,14 +24,29 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.1.1",
+    apkFile: "SongYou-v0.1.1.apk",
+    sizeBytes: 102_971_125,
+    sha256: "222fb9422346c367708aa5e7e534d515afa17ff5b4f81a52de842dbf49a33fb1",
+    releasedOn: "2026-12-28",
+    minAndroid: "Android 8.0 or newer",
+    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
+    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    notes: [
+      "Now Playing settings show only the options the player really uses.",
+      "New \"Colours from the song\" switch: turn it off and the player, lyrics and queue stay SongYou lime.",
+      "The More button and Hide status bar switches now work in the player.",
+      "Update checks come from the SongYou website.",
+    ],
+  },
+  {
     version: "0.1.0",
     apkFile: "SongYou-v0.1.0.apk",
     sizeBytes: 102_971_097,
     sha256: "ab0096f333a68124617baafc13193efcb363bf3ed77bf91800b8db09f5200e24",
     releasedOn: "2026-12-28",
     minAndroid: "Android 8.0 or newer",
-    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
-    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    storage: { googleDrive: "19C9kxewiH6tLRbspS1MrhuCSHsNqDCGn" },
     notes: [
       "First release of SongYou.",
       "Home built around you: your mix, moods, and songs picked from what you played last.",
