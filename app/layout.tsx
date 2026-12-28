@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Sarina } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/config";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <PublicOnly><Footer /></PublicOnly>
         <Tracker />
+        <Analytics />
       </body>
     </html>
   );
