@@ -24,14 +24,26 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.1.2",
+    apkFile: "SongYou-v0.1.2.apk",
+    sizeBytes: 102_971_125,
+    sha256: "a717e47827bb8d4fc9923672e599af23c6bbfbeeaa9e9baa49abbfd4f0c019b3",
+    releasedOn: "2026-12-29",
+    minAndroid: "Android 8.0 or newer",
+    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
+    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    notes: [
+      "The mini player no longer covers the last row on Home and You (Your artists, settings).",
+    ],
+  },
+  {
     version: "0.1.1",
     apkFile: "SongYou-v0.1.1.apk",
     sizeBytes: 102_971_125,
     sha256: "222fb9422346c367708aa5e7e534d515afa17ff5b4f81a52de842dbf49a33fb1",
     releasedOn: "2026-12-28",
     minAndroid: "Android 8.0 or newer",
-    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
-    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    storage: { googleDrive: "1Ww2a3s2G5pOtqHAiQB1JZ5W-KGoSCJru" },
     notes: [
       "Now Playing settings show only the options the player really uses.",
       "New \"Colours from the song\" switch: turn it off and the player, lyrics and queue stay SongYou lime.",
