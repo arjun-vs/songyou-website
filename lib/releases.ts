@@ -28,7 +28,7 @@ export const releases: Release[] = [
     releasedOn: "2026-12-28",
     minAndroid: "Android 8.0 or newer",
     // Paste the Drive file id here: the part between /d/ and /view in the share link.
-    storage: { googleDriveId: process.env.APK_DRIVE_ID_0_1_0 || "" },
+    storage: { googleDriveId: process.env.APK_DRIVE_ID_0_1_0 || "19C9kxewiH6tLRbspS1MrhuCSHsNqDCGn" },
     notes: [
       "First release of SongYou.",
       "Home built around you: your mix, moods, and songs picked from what you played last.",
