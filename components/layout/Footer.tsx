@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr]">
         <div>
           <Wordmark size="text-[28px]" />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{site.tagline} A free, personal music player for Android, made by one developer in India.</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{site.tagline} A free, personal music player for Android. Made with love from Kerala.</p>
         </div>
         <div className="flex flex-col items-start gap-6 md:items-end">
           <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-muted">

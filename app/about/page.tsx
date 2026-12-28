@@ -17,7 +17,7 @@ const about = {
     "It learns from what you tell it, the languages you listen in and the songs you love, and from what you played last. Not from tracking you.",
   ],
   maker: [
-    "SongYou is made by Arjun, an independent developer in India, who wanted a music player that felt personal, looked good, and ran smoothly even on older phones.",
+    "SongYou is made by Arjun, an independent developer from Kerala, who wanted a music player that felt personal, looked good, and ran smoothly even on older phones.",
     "It is free to use, with no ads. It grew out of the open-source Melo app and has been rebuilt with its own design, its own name and its own ideas.",
   ],
 };
@@ -73,6 +73,7 @@ export default function AboutPage() {
             <p>SongYou is free to download and use. It is provided as is, without warranty of any kind.</p>
             <p>Music you play through SongYou comes from the services and files you choose. Use them within their terms and the law where you live.</p>
             <p>Download SongYou only from this site. Copies from anywhere else may have been changed.</p>
+            <p>The screenshots on this site play &ldquo;Heroes Tonight&rdquo; by Janji &amp; Johnning, released by NoCopyrightSounds (NCS), free to use with credit.</p>
           </div>
         </section>
       </div>

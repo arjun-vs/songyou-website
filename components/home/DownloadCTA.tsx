@@ -13,7 +13,7 @@ export default function DownloadCTA() {
         <p className="mx-auto mt-5 max-w-lg text-pretty text-lg text-muted">Get SongYou on your Android device and discover a better way to enjoy music.</p>
         <div className="mt-9"><Button href={release && assetUrl(release) ? "/api/download" : "/download"}><Download className="h-5 w-5" aria-hidden /> Download APK</Button></div>
         <p className="mt-5 text-sm text-muted">
-          Free to download. Made with love.
+          Free to download. Made with love from Kerala.
           {release && <> <span aria-hidden>·</span> v{release.version} <span aria-hidden>·</span> {formatSize(release.sizeBytes)}</>}
         </p>
       </Reveal>
