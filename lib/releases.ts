@@ -24,14 +24,27 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.1.3",
+    apkFile: "SongYou-v0.1.3.apk",
+    sizeBytes: 102_971_125,
+    sha256: "8c355c500440b72217ea5e5f6e1cf5bd73f0f898cf82581a12e172c1eff50055",
+    releasedOn: "2026-12-29",
+    minAndroid: "Android 8.0 or newer",
+    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
+    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    notes: [
+      "Moods now play songs in the languages you chose, not just English.",
+      "Songs by the artists you love still come first in a mood.",
+    ],
+  },
+  {
     version: "0.1.2",
     apkFile: "SongYou-v0.1.2.apk",
     sizeBytes: 102_971_125,
     sha256: "a717e47827bb8d4fc9923672e599af23c6bbfbeeaa9e9baa49abbfd4f0c019b3",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
-    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
-    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    storage: { googleDrive: "1GCFId4Bte5Cmh0FCJOvst_44mG2XfuH3" },
     notes: [
       "The mini player no longer covers the last row on Home and You (Your artists, settings).",
     ],
