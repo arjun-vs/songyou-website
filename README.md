@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SongYou website
 
-## Getting Started
+The website for SongYou, the Android music app: **Your Music In Your Pocket.**
 
-First, run the development server:
+It has three public pages and one private dashboard:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Path | What it is |
+|---|---|
+| `/` | Home: what SongYou is, its features and screenshots |
+| `/download` | The latest APK, what's new, and how to install it |
+| `/about` | Why SongYou exists, contact, privacy policy and terms |
+| `/admin` | Private dashboard of visits and downloads (password) |
+
+Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide icons and Recharts. Visits and downloads are kept in Postgres (Neon) when it is live, and in a local file database on your own PC.
+
+## Run it on your PC
+
+```sh
+npm install
+cp .env.example .env.local   # then fill in ADMIN_PASSWORD, ADMIN_SECRET and ANALYTICS_SECRET
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Leave `DATABASE_URL` empty and the site keeps its data in `.data/` (not committed).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before committing, run:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npx eslint .
+npm run build
+```
 
-## Learn More
+## Publish it (Vercel + Neon)
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a free Postgres database on [Neon](https://neon.tech) and copy its connection string.
+2. Import this repository on [Vercel](https://vercel.com).
+3. In the Vercel project's **Settings → Environment Variables**, set:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   | Name | Value |
+   |---|---|
+   | `NEXT_PUBLIC_SITE_URL` | The site's address, e.g. `https://songyou.vercel.app` |
+   | `DATABASE_URL` | The Neon connection string |
+   | `ADMIN_PASSWORD` | At least 12 characters |
+   | `ADMIN_SECRET` | At least 24 random characters |
+   | `ANALYTICS_SECRET` | At least 24 random characters |
+   | `APK_DRIVE_ID_0_1_0` | The Google Drive file id of the APK |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   For random text, run `openssl rand -hex 24`.
+4. Deploy. The database table is created on the first visit.
 
-## Deploy on Vercel
+The site refuses to start in production without `DATABASE_URL`, so data is never written to a throwaway disk.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Ship a new version of the app
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Build the signed release APK of the app.
+2. Upload it to Google Drive. Share it as **Anyone with the link can view**, and copy the file id: the long part between `/d/` and `/view` in the share link.
+3. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, date, notes, and `storage: { googleDriveId: process.env.APK_DRIVE_ID_X_Y_Z || "" }`.
+4. Add `APK_DRIVE_ID_X_Y_Z` in Vercel and redeploy.
+
+The newest release is the one every Download button gets. Older releases stay listed on the Download page.
+
+Releases can also be hosted on a public GitHub repository's Releases (set `storage: { github: true }` and `RELEASES_REPO`). The dashboard can then show completed downloads from GitHub's own counts. Drive gives no such count, so the dashboard shows download clicks only.
+
+## Privacy
+
+- No cookies for visitors. The only cookie is the dashboard sign-in.
+- No raw IP addresses are stored. Each visitor gets an anonymous id made from their connection and browser, mixed with a secret that changes every day, so nobody can be followed from one day to the next.
+- Bots are not counted. The analytics endpoint only accepts the site's own pages and refuses requests from other sites.
+- Payments for "Buy me a coffee" go through the visitor's own UPI app; the site never sees them.
+
+## Licence
+
+GNU General Public License v3, like the app.

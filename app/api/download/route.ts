@@ -1,0 +1,33 @@
+import { NextRequest, NextResponse } from "next/server";
+import { assetUrl, findRelease, latestRelease } from "@/lib/releases";
+import { clientIp, country, isBot, rateLimited, record, referrerHost, visitorId } from "@/lib/analytics";
+
+/** GET /api/download[?version=x.y.z]: counts the start, then sends the browser to the APK file. */
+export async function GET(request: NextRequest) {
+  const asked = request.nextUrl.searchParams.get("version");
+  const release = asked ? findRelease(asked) : latestRelease();
+  const target = release ? assetUrl(release) : null;
+  if (!release || !target) {
+    return NextResponse.redirect(new URL("/download?missing=1", request.url), 302);
+  }
+  const userAgent = request.headers.get("user-agent");
+  const ip = clientIp(request.headers);
+  if (!isBot(userAgent) && !rateLimited(`dl:${ip}`, 10)) {
+    try {
+      await record({
+        type: "download_started",
+        path: "/download",
+        visitor: visitorId(ip, userAgent ?? ""),
+        referrer: referrerHost(request.headers.get("referer"), request.headers.get("host")),
+        country: country(request.headers),
+        version: release.version,
+      });
+    } catch (error) {
+      // A counting problem must never stop the download.
+      console.error("download count failed", error);
+    }
+  }
+  const response = NextResponse.redirect(target, 302);
+  response.headers.set("Cache-Control", "no-store");
+  return response;
+}

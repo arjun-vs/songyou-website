@@ -1,0 +1,70 @@
+/**
+ * SongYou releases, newest first. To ship a new version:
+ * 1. Attach the APK to a GitHub release tagged `v<version>` in RELEASES_REPO.
+ * 2. Add an entry at the top of this list and deploy.
+ * The first entry is the one the Download button serves.
+ */
+export type Release = {
+  version: string;
+  /** File name of the APK attached to the GitHub release; also the name users save it as. */
+  apkFile: string;
+  sizeBytes: number;
+  /** ISO date, YYYY-MM-DD. */
+  releasedOn: string;
+  minAndroid: string;
+  notes: string[];
+  /**
+   * Where the APK is stored. Either a Google Drive file shared as "Anyone with the link",
+   * given by its file id, or a GitHub release in RELEASES_REPO tagged v<version>.
+   */
+  storage: { googleDriveId: string } | { github: true };
+};
+
+export const releases: Release[] = [
+  {
+    version: "0.1.0",
+    apkFile: "SongYou-v0.1.0.apk",
+    sizeBytes: 102_971_097,
+    releasedOn: "2026-12-28",
+    minAndroid: "Android 8.0 or newer",
+    // Paste the Drive file id here: the part between /d/ and /view in the share link.
+    storage: { googleDriveId: process.env.APK_DRIVE_ID_0_1_0 || "" },
+    notes: [
+      "First release of SongYou.",
+      "Home built around you: your mix, moods, and songs picked from what you played last.",
+      "Pick the languages you listen in and the songs you love; recommendations follow them.",
+      "Synced lyrics, a full-screen player that takes its colours from the cover, and a queue you can reorder.",
+      "Android Auto with Home, Moods, Library, Queue and lyrics for passengers.",
+      "Light and dark looks, and switches to turn animations and moving backgrounds off.",
+    ],
+  },
+];
+
+export const releasesRepo = process.env.RELEASES_REPO || "arjun-vs/songyou-releases";
+
+export function latestRelease(): Release | undefined {
+  return releases[0];
+}
+
+export function findRelease(version: string) {
+  return releases.find((r) => r.version === version);
+}
+
+/** Where the APK file actually lives. Only the download route sends people here. */
+export function assetUrl(release: Release): string | null {
+  if ("googleDriveId" in release.storage) {
+    const id = release.storage.googleDriveId.trim();
+    if (!/^[A-Za-z0-9_-]{20,}$/.test(id)) return null;
+    // confirm=t skips Drive's "can't scan large files for viruses" page, so the download starts at once.
+    return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
+  }
+  return `https://github.com/${releasesRepo}/releases/download/v${release.version}/${release.apkFile}`;
+}
+
+export function formatSize(bytes: number) {
+  return `${(bytes / 1_000_000).toFixed(0)} MB`;
+}
+
+export function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}

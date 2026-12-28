@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0B0A0F;
+  --color-ink-2: #100F14;
+  --color-surface: #17151C;
+  --color-raised: #24212B;
+  --color-lime: #D7F45B;
+  --color-lime-2: #A8D94B;
+  --color-lime-3: #91C83D;
+  --color-text: #F5F3F7;
+  --color-muted: #A19DA8;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-script: var(--font-sarina), cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; background: var(--color-ink); color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-lime); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; border-radius: 6px; }
+
+/* The lime light behind the phone: breathes slowly. */
+.glow {
+  background: radial-gradient(closest-side, rgba(215, 244, 91, 0.42), rgba(168, 217, 75, 0.16) 45%, transparent 75%);
+  filter: blur(30px);
+  animation: breathe 9s ease-in-out infinite;
+}
+@keyframes breathe { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+
+/* The phone drifts up and down a few pixels. */
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* The big curved band behind the hero. */
+.arc {
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(180deg, #16151b 0%, var(--color-ink) 70%);
+  box-shadow: inset 0 1px 0 rgba(215, 244, 91, 0.18);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glow, .float { animation: none; }
 }
