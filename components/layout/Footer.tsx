@@ -9,6 +9,7 @@ export default function Footer() {
     { href: "/download", label: "Download" },
     { href: "/about", label: "About" },
     { href: "/about#privacy", label: "Privacy Policy" },
+    { href: "/about#disclaimer", label: "Disclaimer" },
     { href: `mailto:${site.contactEmail}`, label: "Contact" },
   ];
   return (

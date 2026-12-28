@@ -6,11 +6,11 @@ export const site = {
     "SongYou is a free Android music app: a clean, personal way to play the music you love, with synced lyrics, moods and Android Auto.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   contactEmail: "arjunvs.dev@gmail.com",
-  developer: "Arjun",
+  developer: "Developer",
   support: {
     /** Same UPI payee as the app's Support SongYou button. */
     upiId: "arjunvs.vs-9@okhdfcbank",
-    payeeName: "Developer Arjun",
+    payeeName: "Developer",
   },
 };
 

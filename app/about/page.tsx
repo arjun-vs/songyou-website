@@ -17,10 +17,20 @@ const about = {
     "It learns from what you tell it, the languages you listen in and the songs you love, and from what you played last. Not from tracking you.",
   ],
   maker: [
-    "SongYou is made by Arjun, an independent developer from Kerala, who wanted a music player that felt personal, looked good, and ran smoothly even on older phones.",
+    "SongYou is made by an independent developer from Kerala, who wanted a music player that felt personal, looked good, and ran smoothly even on older phones.",
     "It is free to use, with no ads. It grew out of the open-source Melo app and has been rebuilt with its own design, its own name and its own ideas.",
   ],
 };
+
+/** The same points as Disclaimer and legal in the app's About SongYou. */
+const disclaimer = [
+  ["No music is hosted.", "SongYou has no servers holding music. It plays the files on your phone and streams from YouTube Music, which your phone reaches directly, with your own account if you sign in."],
+  ["Spotify is metadata only.", "SongYou reads your Spotify library, playlists and recommendations. It never streams audio from Spotify; every Spotify track plays from its YouTube Music match."],
+  ["Nothing is unlocked.", "SongYou does not unlock anything your account does not have. Downloads stay inside SongYou for offline listening."],
+  ["Add-ons belong to their authors.", "SongYou does not run, host or vouch for any add-on."],
+  ["Research, education and fair use.", "SongYou is made for personal research, educational and fair-use purposes. You are responsible for making sure the way you use it fits the copyright law where you live and the terms of the services you connect to, including YouTube’s Terms of Service."],
+  ["No guarantees.", "Services can change without notice and stop a feature from working. SongYou is provided as is, without warranty, as set out in sections 15 and 16 of its licence."],
+] as const;
 
 export default function AboutPage() {
   return (
@@ -74,6 +84,17 @@ export default function AboutPage() {
             <p>Music you play through SongYou comes from the services and files you choose. Use them within their terms and the law where you live.</p>
             <p>Download SongYou only from this site. Copies from anywhere else may have been changed.</p>
             <p>The screenshots on this site play &ldquo;Heroes Tonight&rdquo; by Janji &amp; Johnning, released by NoCopyrightSounds (NCS), free to use with credit.</p>
+          </div>
+        </section>
+
+        <section id="disclaimer" className="scroll-mt-28 border-t border-line pt-16">
+          <h2 className="text-2xl font-extrabold">Disclaimer and legal</h2>
+          <div className="mt-5 space-y-4 leading-relaxed text-muted">
+            <p>SongYou is an independent, community-built player. It is not affiliated with, endorsed by or connected to Spotify, Google, YouTube, JioSaavn, Last.fm or any of their parent companies.</p>
+            {disclaimer.map(([title, text]) => (
+              <p key={title}><strong className="text-text">{title}</strong> {text}</p>
+            ))}
+            <p className="text-sm">Third-party names and marks belong to their owners.</p>
           </div>
         </section>
       </div>
