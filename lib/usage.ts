@@ -24,11 +24,11 @@ type Use = { now: number; day: number; week: number; month: number };
 
 /**
  * The database is free for about 400 running hours a month and runs on for 5 minutes after every
- * use, so each server writes at most once per half hour: at once for the first message of a slot,
+ * use, so each server writes at most twice per half hour: at once for the first message and the first listener of a slot,
  * and the rest wait in memory for the next one. A server put to sleep in between loses a few.
  */
 const waiting = new Map<string, number>();
-type Known = { wrote: string; read: string; readAt: number; listening: { slot: number; uses: number }[] };
+type Known = { wrote: string; heard: string; read: string; freshAt: number; listening: { slot: number; uses: number }[] };
 const known = new Map<string, Known>();
 
 /** Adds one to [asked] (nothing if empty) and gives how many listen now, and how many seconds old that is. COUNT_NOW=off stops the live count. */
@@ -39,13 +39,17 @@ export async function countUse(app: string, asked: Period[]): Promise<{ now: num
     waiting.set(row, (waiting.get(row) ?? 0) + 1);
   }
   const slot = periodKey("now");
-  const state = known.get(app) ?? { wrote: "", read: "", readAt: Date.now(), listening: [] };
+  const state = known.get(app) ?? { wrote: "", heard: "", read: "", freshAt: Date.now(), listening: [] };
   known.set(app, state);
-  const write = asked.length > 0 && state.wrote !== slot;
+  // The first listener of a slot is written at once too, even when someone who only opened the app came before.
+  const hears = asked.includes("now") && process.env.COUNT_NOW !== "off";
+  const write = asked.length > 0 && (state.wrote !== slot || (hears && state.heard !== slot));
+  if (hears) state.freshAt = Date.now();
   if (write || state.read !== slot) {
-    const before = { wrote: state.wrote, read: state.read };
+    const before = { wrote: state.wrote, heard: state.heard, read: state.read };
     state.read = slot;
     if (write) state.wrote = slot;
+    if (write && hears) state.heard = slot;
     const rows = write ? [...waiting].filter(([row]) => row.startsWith(`${app}|`)) : [];
     rows.forEach(([row]) => waiting.delete(row));
     const query = await db().catch(() => null);
@@ -61,7 +65,7 @@ export async function countUse(app: string, asked: Period[]): Promise<{ now: num
         await query("DELETE FROM app_use WHERE period = 'now' AND key::bigint < $1", [Number(slot) - 200]);
       }
       const found = await query("SELECT key, uses FROM app_use WHERE app = $1 AND period = 'now' AND key::bigint >= $2", [app, Number(slot) - 1]);
-      state.readAt = Date.now();
+      state.freshAt = Date.now();
       state.listening = found.map((r) => ({ slot: Number(r.key), uses: Number(r.uses) }));
     } catch (error) {
       // Kept for the next try.
@@ -71,7 +75,7 @@ export async function countUse(app: string, asked: Period[]): Promise<{ now: num
     }
   }
   const at = (key: number) => (state.listening.find((l) => l.slot === key)?.uses ?? 0) + (waiting.get(`${app}|now|${key}`) ?? 0);
-  return { now: Math.max(at(Number(slot)), at(Number(slot) - 1)), age: Math.round((Date.now() - state.readAt) / 1000) };
+  return { now: Math.max(at(Number(slot)), at(Number(slot) - 1)), age: Math.round((Date.now() - state.freshAt) / 1000) };
 }
 
 export async function loadUse(app: string): Promise<Use> {

@@ -1,24 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clientIp, rateLimited } from "@/lib/analytics";
 import { findApp } from "@/lib/apps";
-import { countUse, loadUse, PERIODS, type Period } from "@/lib/usage";
+import { countUse, PERIODS, type Period } from "@/lib/usage";
 
 /**
- * GET /api/count: SongYou's totals for the website. Kept by the CDN for half an hour, so visits don't wake the
- * database; and kept here as well, so an address with extras (?x=1), which the CDN has not seen, doesn't either.
+ * GET /api/count: how many listen to SongYou now, for the website. The CDN keeps it for 5 minutes, and behind
+ * that each server reads the database at most once per half hour, so visits cost nothing.
  */
-const HALF_HOUR = 30 * 60_000;
-let kept: { now: number; month: number; at: number } | null = null;
-
 export async function GET() {
   try {
-    if (!kept || Date.now() - kept.at >= HALF_HOUR) {
-      const use = await loadUse("songyou");
-      kept = { now: use.now, month: use.month, at: Date.now() };
-    }
+    const { now, age } = await countUse("songyou", []);
     return NextResponse.json(
-      kept,
-      { headers: { "Cache-Control": `public, max-age=0, s-maxage=${Math.max(60, Math.ceil((kept.at + HALF_HOUR - Date.now()) / 1000))}` } },
+      { now, at: Date.now() - age * 1000 },
+      { headers: { "Cache-Control": "public, max-age=0, s-maxage=300" } },
     );
   } catch (error) {
     console.error("use count unreadable", error);

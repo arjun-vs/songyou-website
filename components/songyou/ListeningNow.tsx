@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 
-type Count = { now: number; month: number; at: number };
-const HALF_HOUR = 30 * 60_000;
+type Count = { now: number; at: number };
+const FIVE_MINUTES = 5 * 60_000;
 
-/** "24 people listening now · updated 5 min ago", or this month's number while few listen. Absent until known. */
+/** "24 listening now · updated 5 min ago", as in the app. Absent while unknown or none. */
 export default function ListeningNow() {
   const [count, setCount] = useState<Count | null>(null);
   const [minutes, setMinutes] = useState(0);
@@ -13,8 +13,8 @@ export default function ListeningNow() {
     let last: Count | null = null;
     let asked = 0;
     const look = async () => {
-      // Visible pages ask again once the number has been replaced.
-      if (Date.now() - Math.max(asked, last?.at ?? 0) > HALF_HOUR && !document.hidden) {
+      // The answer comes from the CDN; only visible pages ask again.
+      if (Date.now() - asked >= FIVE_MINUTES && !document.hidden) {
         asked = Date.now();
         try {
           const answer = await fetch("/api/count");
@@ -28,14 +28,11 @@ export default function ListeningNow() {
     return () => clearInterval(timer);
   }, []);
 
-  if (!count) return null;
-  const people = (n: number) => `${new Intl.NumberFormat("en-IN").format(n)} ${n === 1 ? "person" : "people"}`;
-  const text = count.now > 0 ? `${people(count.now)} listening now` : count.month > 0 ? `${people(count.month)} used it this month` : null;
-  if (!text) return null;
+  if (!count || count.now < 1 || minutes >= 60) return null;
   return (
     <p className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm tabular-nums">
       <span aria-hidden className="h-2 w-2 rounded-full bg-lime" />
-      <span className="font-semibold">{text}</span>
+      <span className="font-semibold">{new Intl.NumberFormat("en-IN").format(count.now)} listening now</span>
       <span className="text-muted">{minutes < 1 ? "updated just now" : `updated ${minutes} min ago`}</span>
     </p>
   );
