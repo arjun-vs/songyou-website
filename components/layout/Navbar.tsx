@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/lib/config";
 import { Wordmark } from "@/components/shared/Wordmark";
-import { CoffeeButton } from "@/components/shared/CoffeeButton";
 
 export default function Navbar() {
   const path = usePathname();
@@ -34,7 +33,6 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
-          <CoffeeButton compact />
         </div>
         <div className="flex items-center gap-2 md:hidden">
           <Link href="/apps" className="rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink">Our apps</Link>
@@ -56,7 +54,6 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <CoffeeButton compact className="justify-start px-4 py-3 text-lg" />
             </div>
           </motion.div>
         )}

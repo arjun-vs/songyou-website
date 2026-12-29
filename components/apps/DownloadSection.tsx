@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download } from "lucide-react";
-import { Button } from "@/components/shared/Button";
+import { DownloadButton } from "./DownloadButton";
 import { AppCounts } from "@/components/shared/Counts";
 import type { AppInfo } from "@/lib/apps";
 import { site } from "@/lib/config";
@@ -50,7 +49,7 @@ export function DownloadSection({ app, installNote }: { app: AppInfo; installNot
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             {assetUrl(latest) ? (
-              <Button href={`/api/download?app=${app.id}`}><Download className="h-4.5 w-4.5" aria-hidden /> Download APK</Button>
+              <DownloadButton appId={app.id} />
             ) : (
               <p className="rounded-xl border border-line bg-surface px-5 py-3 text-muted" role="status">The download is on its way. Check back soon.</p>
             )}

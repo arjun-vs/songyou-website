@@ -12,9 +12,10 @@ export const site = {
   },
 };
 
-export function upiLink() {
+/** A UPI payment link. Without an amount, the visitor types one in their UPI app. */
+export function upiLink(amount?: number | null) {
   const { upiId, payeeName } = site.support;
-  return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&cu=INR&tn=${encodeURIComponent(`Support ${site.name}`)}`;
+  return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&cu=INR&tn=${encodeURIComponent(`Support ${site.name}`)}${amount ? `&am=${amount}` : ""}`;
 }
 
 export const nav = [

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/shared/Button";
-import { CoffeeButton } from "@/components/shared/CoffeeButton";
+import { Treat } from "@/components/support/Treat";
 import { CarMockup, PhoneMockup } from "@/components/shared/PhoneMockup";
 import { apps } from "@/lib/apps";
 import { formatDate } from "@/lib/releases";
@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/releases";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const promises = [
-  ["Free, without ads", "Both apps are free to download and use. If one makes your day better, you can buy us a coffee."],
+  ["Free, without ads", "Both apps are free to download and use. If one makes your day better, you can treat us to a chaya."],
   ["No account with us", "There is nothing to sign up for. Your names, goals, likes and settings are saved on your phone."],
   ["Updates from here", "The apps look for new versions on this site, and install only a file that is signed with our key."],
 ];
@@ -97,10 +97,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-10">
-            <p className="max-w-lg text-pretty text-lg leading-relaxed text-muted">The apps are built with love and a lot of coffee. A cup keeps both of them going.</p>
-            <CoffeeButton />
-          </div>
+          <Treat className="mt-20" />
         </div>
       </section>
     </>

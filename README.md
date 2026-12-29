@@ -70,5 +70,5 @@ Older SongYou releases are still on Google Drive.
 - No cookies for visitors. The only cookie is the dashboard sign-in.
 - No raw IP addresses are stored. Each visitor gets an anonymous id made from their connection and browser, mixed with a secret that changes every day, so nobody can be followed from one day to the next.
 - Bots are not counted. The analytics endpoint only accepts the site's own pages and refuses requests from other sites.
-- Payments for "Buy me a coffee" go through the visitor's own UPI app; the site never sees them.
+- Payments for "Treat us to a chaya" go through the visitor's own UPI app; the site never sees them.
 

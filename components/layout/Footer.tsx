@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/config";
 import { Wordmark } from "@/components/shared/Wordmark";
-import { CoffeeButton } from "@/components/shared/CoffeeButton";
 
 export default function Footer() {
   const links = [
@@ -9,6 +8,7 @@ export default function Footer() {
     { href: "/about#privacy", label: "Privacy" },
     { href: "/about#terms", label: "Terms" },
     { href: "/about#disclaimer", label: "Disclaimer" },
+    { href: "/#treat", label: "Treat us to a chaya" },
     { href: `mailto:${site.contactEmail}`, label: "Contact" },
   ];
   return (
@@ -26,7 +26,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <CoffeeButton compact className="-ml-4 md:ml-0 md:-mr-4" />
         </div>
       </div>
       <p className="border-t border-line px-5 py-6 text-center text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>

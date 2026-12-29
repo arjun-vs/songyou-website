@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/config";
 import { Reveal } from "@/components/shared/Reveal";
-import { CoffeeButton } from "@/components/shared/CoffeeButton";
+import Link from "next/link";
 import { Mail } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -53,8 +53,7 @@ export default function AboutPage() {
         </Reveal>
         <Reveal>
           <h2 className="font-display text-3xl font-semibold tracking-tight">Support development</h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted">The apps have no ads. If one of them makes your day a little better, a coffee keeps it going.</p>
-          <div className="mt-7"><CoffeeButton /></div>
+          <p className="mt-5 text-lg leading-relaxed text-muted">The apps have no ads and stay free. If one of them makes your day a little better, you can <Link href="/#treat" className="font-semibold text-text underline underline-offset-4 hover:text-lime">treat us to a chaya</Link>.</p>
         </Reveal>
         <Reveal>
           <h2 className="font-display text-3xl font-semibold tracking-tight">Contact</h2>
