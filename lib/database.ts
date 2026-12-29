@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * One small table of events. On the server it is Neon Postgres (DATABASE_URL);
+ * One small table of events and one of app totals. On the server it is Neon Postgres (DATABASE_URL);
  * on a developer's PC without DATABASE_URL it is a local PGlite file in .data/.
  */
 type Row = Record<string, unknown>;
@@ -22,9 +22,17 @@ CREATE INDEX IF NOT EXISTS events_type_time ON events (type, created_at);
 CREATE INDEX IF NOT EXISTS events_visitor_time ON events (visitor, created_at);
 -- A visitor id changes every day, so one unique_visitor row per id is one per person per day.
 CREATE UNIQUE INDEX IF NOT EXISTS events_one_visit ON events (visitor) WHERE type = 'unique_visitor';
+CREATE TABLE IF NOT EXISTS app_use (
+  app TEXT NOT NULL,
+  period TEXT NOT NULL,
+  key TEXT NOT NULL,
+  uses BIGINT NOT NULL,
+  PRIMARY KEY (app, period, key)
+);
 `;
 
-let ready: Promise<Query> | null = null;
+// Shared by all pages: in development each page loads this file anew, and two PGlites would break the local file.
+const shared = globalThis as typeof globalThis & { databaseReady?: Promise<Query> | null };
 
 async function connect(): Promise<Query> {
   const url = process.env.DATABASE_URL;
@@ -47,6 +55,5 @@ async function connect(): Promise<Query> {
 }
 
 export function db(): Promise<Query> {
-  if (!ready) ready = connect().catch((error) => { ready = null; throw error; });
-  return ready;
+  return (shared.databaseReady ??= connect().catch((error) => { shared.databaseReady = null; throw error; }));
 }

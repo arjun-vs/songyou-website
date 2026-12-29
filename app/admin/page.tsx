@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdmin } from "@/lib/auth";
+import { loadUse } from "@/lib/usage";
 import { loadStats, RANGES, type Range } from "@/lib/stats";
 import OverviewCards from "@/components/analytics/OverviewCards";
 import { DownloadChart, TrafficChart } from "@/components/analytics/Charts";
@@ -17,9 +18,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const { range: asked, error } = await searchParams;
   if (!(await isAdmin())) return <Login error={error} />;
   const range: Range = asked && asked in RANGES ? (asked as Range) : "30d";
-  let stats;
+  let stats, use;
   try {
-    stats = await loadStats(range);
+    [stats, use] = await Promise.all([loadStats(range), loadUse("songyou")]);
   } catch (e) {
     console.error(e);
     return <Shell><p className="rounded-2xl border border-line bg-surface p-6 text-muted">The analytics database can&apos;t be reached right now. Check DATABASE_URL.</p></Shell>;
@@ -37,6 +38,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           ))}
         </nav>
       </div>
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
+        <h2 className="text-sm font-bold">People using SongYou</h2>
+        <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {([["Listening now", use.now], ["Today", use.day], ["This week", use.week], ["This month", use.month]] as const).map(([label, value]) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="text-xs text-muted">{label}</dt>
+              <dd className={`text-3xl font-extrabold tabular-nums ${label === "Listening now" ? "text-lime" : ""}`}>{value.toLocaleString("en-IN")}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-xs text-muted">Counted from version 0.1.6 on, without any id. &quot;Listening now&quot; is music played in the last half hour, and the numbers move every half hour. Days start at 5:30 am India time. People who are offline or turned the count off are missing.</p>
+      </section>
       <div className="mt-6"><OverviewCards stats={stats} rangeLabel={RANGES[range]} /></div>
       <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-sm font-bold">Visits per day</h2>

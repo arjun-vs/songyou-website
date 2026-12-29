@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/songyou" },
 };
 
-// The download count refreshes every five minutes.
-export const revalidate = 300;
+// The download count refreshes every half hour, so visits don't keep the free database awake.
+export const revalidate = 1800;
 
 export default function SongYouPage() {
   return (

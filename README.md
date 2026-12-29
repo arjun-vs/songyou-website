@@ -65,6 +65,10 @@ The newest release is the one every Download button gets. Older releases stay li
 
 Older SongYou releases are still on Google Drive.
 
+## How many people use SongYou
+
+The app posts `{"app":"songyou","count":["now","day"]}` to `/api/count`; the dashboard shows the totals. The phone remembers which periods it was counted in, so no id is sent. Each server writes at most once per half hour, so the free database can sleep in between. If Neon's free hours still run short, set `COUNT_NOW=off` in Vercel: the day, week and month totals go on.
+
 ## Privacy
 
 - No cookies for visitors. The only cookie is the dashboard sign-in.
