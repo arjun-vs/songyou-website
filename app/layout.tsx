@@ -4,6 +4,7 @@ import { site } from "@/lib/config";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PublicOnly from "@/components/layout/PublicOnly";
+import { FlyingMimi } from "@/components/support/FlyingMimi";
 import Tracker from "@/components/shared/Tracker";
 import "./globals.css";
 
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <Navbar />
         <main id="main">{children}</main>
-        <PublicOnly><Footer /></PublicOnly>
+        <PublicOnly><Footer /><FlyingMimi /></PublicOnly>
         <Tracker />
       </body>
     </html>
