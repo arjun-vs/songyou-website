@@ -25,6 +25,23 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.1.6",
+    apkFile: "SongYou-v0.1.6.apk",
+    sizeBytes: 103_983_946,
+    sha256: "ea4dde9e674855ddaaba402ca7f39bc8e68ca7a00060dbe395abc2c63768042e",
+    releasedOn: "2026-12-29",
+    minAndroid: "Android 8.0 or newer",
+    storage: { googleDrive: "1AARKb68629e3IiybFPx7J3yb2446qbVw" },
+    notes: [
+      "New visualizer that follows the real sound, in five styles, on Now Playing, full screen or your lock screen. Off until you turn it on.",
+      "Volume bar on Now Playing and SongYou's lock screen player.",
+      "Download key on Now Playing, playlists and albums, and \"Download again\" for a fresh copy.",
+      "Songs saved to the Music folder are now MP3s with title, artist and cover, in the size you pick.",
+      "Home shows how many people are listening now. It is only a number, with nothing about you; switch it off with \"Count me in\" in You.",
+      "Now Playing has a landscape layout, and song changes no longer flash.",
+    ],
+  },
+  {
     version: "0.1.5",
     apkFile: "SongYou-v0.1.5.apk",
     sizeBytes: 102_995_749,
