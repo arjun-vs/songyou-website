@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { findApp } from "@/lib/apps";
 import { assetUrl } from "@/lib/releases";
-import { site } from "@/lib/config";
 
 /**
  * GET /api/update[?app=id][&version=x.y.z]: what our apps read to offer an update. No app means SongYou.
@@ -14,15 +13,18 @@ export function GET(request: NextRequest) {
   const release = asked ? app?.releases.find((r) => r.version === asked) : app?.releases[0];
   if (!app || !release) return NextResponse.json({ error: "not found" }, { status: 404 });
   const available = assetUrl(release) !== null;
+  // The apps accept only links on the address they asked, and the site has more than one address.
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ?? "https";
+  const origin = `${proto}://${request.headers.get("host") ?? request.nextUrl.host}`;
   return NextResponse.json(
     {
       version: release.version,
       notes: release.notes.map((line) => `- ${line}`).join("\n"),
-      page: `${site.url}${app.page}`,
+      page: `${origin}${app.page}`,
       apk: available
         ? {
             name: release.apkFile,
-            url: `${site.url}/api/download?${app.id === "songyou" ? "" : `app=${app.id}&`}version=${encodeURIComponent(release.version)}`,
+            url: `${origin}/api/download?${app.id === "songyou" ? "" : `app=${app.id}&`}version=${encodeURIComponent(release.version)}`,
             size: release.sizeBytes,
             sha256: release.sha256,
           }

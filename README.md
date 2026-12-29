@@ -39,7 +39,7 @@ npm run build
 
    | Name | Value |
    |---|---|
-   | `NEXT_PUBLIC_SITE_URL` | The site's address, e.g. `https://songyou.vercel.app` |
+   | `NEXT_PUBLIC_SITE_URL` | The site's address, e.g. `https://lumolabs.vercel.app`. Also keep `songyou.vercel.app` as a domain, without a redirect: installed SongYou apps update only from there |
    | `DATABASE_URL` | The Neon connection string |
    | `ADMIN_PASSWORD` | At least 12 characters |
    | `ADMIN_SECRET` | At least 24 random characters |

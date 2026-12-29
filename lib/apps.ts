@@ -20,7 +20,7 @@ const mimiReleases: Release[] = [
     version: "0.11.0",
     apkFile: "MimiFocus-v0.11.0.apk",
     sizeBytes: 9_760_282,
-    sha256: "04f859cd35d23beb848017ecf04150d03957ea793a562e5eb224d122953fe967",
+    sha256: "253f49975a8398ae225d9460e174421c5bab4c081eb4a49a53468d7d292e558f",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
     // The newest release's Drive share link is the MIMI_APK_DRIVE_LINK setting in Vercel.
