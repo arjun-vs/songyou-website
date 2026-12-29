@@ -24,14 +24,29 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.1.4",
+    apkFile: "SongYou-v0.1.4.apk",
+    sizeBytes: 102_995_745,
+    sha256: "91182f51856ca824359b14aa1531a7783542fae00227a9de009d85f88a25b9b5",
+    releasedOn: "2026-12-29",
+    minAndroid: "Android 8.0 or newer",
+    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
+    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    notes: [
+      "Search works again: YouTube Music had started refusing it.",
+      "Moods start reliably and show a spinner while the mix loads; the last mood you tap is the one that plays.",
+      "Better mood mixes: songs in your languages, a mix of artists, no hour-long jukeboxes.",
+      "New \"Disclaimer and legal\" in About SongYou.",
+    ],
+  },
+  {
     version: "0.1.3",
     apkFile: "SongYou-v0.1.3.apk",
     sizeBytes: 102_971_125,
     sha256: "8c355c500440b72217ea5e5f6e1cf5bd73f0f898cf82581a12e172c1eff50055",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
-    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
-    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    storage: { googleDrive: "1ybwqEX9K28Ln4SnAHBbIsOblpr8S_sCl" },
     notes: [
       "Moods now play songs in the languages you chose, not just English.",
       "Songs by the artists you love still come first in a mood.",
