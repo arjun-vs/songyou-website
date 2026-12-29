@@ -12,7 +12,13 @@ export const features: Feature[] = [
     title: "A player that feels like the song",
     text: "Big artwork, colours taken from the cover, and the controls you expect: shuffle, repeat, up next and sleep timer.",
     image: "/screenshots/player.webp",
-    alt: "SongYou full-screen player",
+    alt: "SongYou full-screen player with the Halo visualizer around the cover",
+  },
+  {
+    title: "See your music move",
+    text: "A visualizer that follows the real sound, in the colours of the cover. Five styles, full screen or on your lock screen. Turn it on when you want it.",
+    image: "/screenshots/visualizer.webp",
+    alt: "SongYou visualizer on the lock screen",
   },
   {
     title: "Lyrics, line by line",
