@@ -24,14 +24,26 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "0.1.5",
+    apkFile: "SongYou-v0.1.5.apk",
+    sizeBytes: 102_995_749,
+    sha256: "6c7655c4fd8a226c654b5422b4037f216b7cbe2f78a338c2463c3057facc5a70",
+    releasedOn: "2026-12-29",
+    minAndroid: "Android 8.0 or newer",
+    storage: { googleDrive: "1Q7P_Xp_eWdkvt7joW4d6qpOnxGet3zgN" },
+    notes: [
+      "Spotify playlists, playlist links and Liked songs keep loading when Spotify refuses song details.",
+      "Shared Spotify song links show their artists again.",
+    ],
+  },
+  {
     version: "0.1.4",
     apkFile: "SongYou-v0.1.4.apk",
     sizeBytes: 102_995_745,
     sha256: "91182f51856ca824359b14aa1531a7783542fae00227a9de009d85f88a25b9b5",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
-    // The newest release's Drive share link is the APK_DRIVE_LINK setting in Vercel.
-    storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" },
+    storage: { googleDrive: "1ckaOoCfMP45yuqeX_TiHQ3GVxeiFBB5h" },
     notes: [
       "Search works again: YouTube Music had started refusing it.",
       "Moods start reliably and show a spinner while the mix loads; the last mood you tap is the one that plays.",

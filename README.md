@@ -44,7 +44,6 @@ npm run build
    | `ADMIN_PASSWORD` | At least 12 characters |
    | `ADMIN_SECRET` | At least 24 random characters |
    | `ANALYTICS_SECRET` | At least 24 random characters |
-   | `APK_DRIVE_LINK` | The Google Drive share link of the newest APK |
    | `MIMI_APK_DRIVE_LINK` | The same for Mimi Focus |
 
    For random text, run `openssl rand -hex 24`.
@@ -57,15 +56,12 @@ The site refuses to start in production without `DATABASE_URL`, so data is never
 **Same version, new build** (a fix to the APK only):
 
 1. Upload the new APK to Google Drive and share it as **Anyone with the link can view**.
-2. In Vercel, project **songyou**, **Settings, Environment Variables**: edit `APK_DRIVE_LINK` and paste the new share link.
-3. **Deployments**: open the latest one, **Redeploy**. The Download button now gets the new file.
-4. If the file changed, also update its `sizeBytes` and `sha256` in `lib/releases.ts` (run `sha256sum` on the APK) and push. The app's in-app update refuses a file whose size or checksum doesn't match.
+2. In `lib/releases.ts`, update that release's Drive file id, `sizeBytes` and `sha256` (run `sha256sum` on the APK) and push. The app's in-app update refuses a file whose size or checksum doesn't match.
 
 **New version** (new number, size or notes):
 
-1. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, SHA-256 (`sha256sum` of the APK), date, notes, and `storage: { googleDrive: process.env.APK_DRIVE_LINK ?? "" }`.
-2. Give the release below it its own Drive link in place of `process.env.APK_DRIVE_LINK`, so older versions keep working.
-3. Update `APK_DRIVE_LINK` in Vercel as above, then push: Vercel deploys on its own.
+1. Upload and share the APK as above.
+2. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, SHA-256, date, notes, and `storage: { googleDrive: "<Drive file id>" }`. Push: Vercel deploys on its own.
 
 The newest release is the one every Download button gets. Older releases stay listed on the Download page.
 
