@@ -3,11 +3,11 @@ import { Coffee, Copy, Check, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { site, upiLink } from "@/lib/config";
+import { publicPages, site, upiLink } from "@/lib/config";
 import { track } from "./Tracker";
 
 /**
- * Support SongYou over UPI, like the app's own button. On a phone it opens the visitor's UPI app;
+ * Support Lumo Labs over UPI, like the app's own button. On a phone it opens the visitor's UPI app;
  * elsewhere it shows the UPI ID and a code to scan. No payment is handled by the site.
  */
 export function CoffeeButton({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
@@ -21,7 +21,7 @@ export function CoffeeButton({ compact = false, className = "" }: { compact?: bo
   }, []);
 
   function open() {
-    track("coffee_clicked", ["/", "/download", "/about"].includes(path) ? path : "/");
+    track("coffee_clicked", publicPages.includes(path) ? path : "/");
     if (/Android|iPhone|iPad/i.test(navigator.userAgent)) window.location.href = upiLink();
     dialog.current?.showModal();
   }
@@ -42,7 +42,7 @@ export function CoffeeButton({ compact = false, className = "" }: { compact?: bo
         } ${className}`}
       >
         <Coffee className="h-4 w-4" aria-hidden />
-        {compact ? "Buy me a coffee" : "Buy Me a Coffee ☕"}
+        Buy me a coffee
       </button>
       <dialog
         ref={dialog}
@@ -53,7 +53,7 @@ export function CoffeeButton({ compact = false, className = "" }: { compact?: bo
           <button type="button" onClick={() => dialog.current?.close()} className="absolute right-4 top-4 rounded-full p-2 text-muted hover:text-text" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
-          <h3 className="text-xl font-extrabold">Support SongYou</h3>
+          <h3 className="text-xl font-extrabold">Support {site.name}</h3>
           <p className="mt-2 text-sm text-muted">Scan with any UPI app, or pay to the UPI ID below. Any amount helps.</p>
           {qr && <div className="mx-auto mt-5 w-48 overflow-hidden rounded-2xl" dangerouslySetInnerHTML={{ __html: qr }} aria-label="UPI QR code" role="img" />}
           <p className="mt-5 text-xs uppercase tracking-[0.18em] text-muted">{site.support.payeeName}</p>

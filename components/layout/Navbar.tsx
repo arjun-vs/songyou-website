@@ -25,8 +25,8 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? "border-b border-line bg-ink/85 backdrop-blur-xl" : ""}`}>
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8" aria-label="Main">
-        <Link href="/" aria-label="SongYou home"><Wordmark size="text-[26px]" /></Link>
+      <nav className="mx-auto flex h-16 max-w-[76rem] items-center justify-between px-5 sm:h-20 sm:px-8" aria-label="Main">
+        <Link href="/" aria-label="Lumo Labs home"><Wordmark /></Link>
         <div className="hidden items-center gap-1 md:flex">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}
@@ -37,7 +37,7 @@ export default function Navbar() {
           <CoffeeButton compact />
         </div>
         <div className="flex items-center gap-2 md:hidden">
-          <Link href="/download" className="rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink">Download</Link>
+          <Link href="/apps" className="rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink">Our apps</Link>
           <button type="button" onClick={() => setOpenOn(open ? null : path)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
             className="rounded-full p-2.5 text-text hover:bg-white/5">
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

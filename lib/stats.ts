@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./database";
 import { githubDownloadCounts } from "./downloads";
+import { publicPages } from "./config";
 
 export const RANGES = { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days", all: "All time" } as const;
 export type Range = keyof typeof RANGES;
@@ -58,7 +59,7 @@ export async function loadStats(range: Range) {
     completed: github.ok ? Object.values(github.byVersion).reduce((a, b) => a + b, 0) : null,
     completedByVersion: github.byVersion,
     daily: daily.map((d) => ({ day: String(d.day), views: n(d.views), visitors: n(d.visitors), downloads: n(d.downloads) })),
-    pages: ["/", "/download", "/apps", "/about"].map((path) => ({ path, views: n(pages.find((p) => p.path === path)?.views) })),
+    pages: [...publicPages, "/download"].map((path) => ({ path, views: n(pages.find((p) => p.path === path)?.views) })),
     sources: sources.map((s) => ({ source: String(s.source), visitors: n(s.visitors) })),
     countries: countries.map((c) => ({ country: String(c.country), visitors: n(c.visitors) })),
     versions: versions.map((v) => ({ version: String(v.version ?? "?"), downloads: n(v.downloads), completed: github.byVersion[String(v.version)] ?? null })),

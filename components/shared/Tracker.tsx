@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { publicPages } from "@/lib/config";
 
 export function track(type: "page_view" | "coffee_clicked", path: string) {
   const body = JSON.stringify({ type, path, referrer: document.referrer || null });
@@ -12,7 +13,7 @@ export function track(type: "page_view" | "coffee_clicked", path: string) {
 export default function Tracker() {
   const path = usePathname();
   useEffect(() => {
-    if (["/", "/download", "/about"].includes(path)) track("page_view", path);
+    if (publicPages.includes(path)) track("page_view", path);
   }, [path]);
   return null;
 }

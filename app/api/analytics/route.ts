@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PUBLIC_EVENTS, clientIp, country, isBot, rateLimited, record, referrerHost, visitorId } from "@/lib/analytics";
+import { publicPages } from "@/lib/config";
 
-const PAGES = new Set(["/", "/download", "/apps", "/about"]);
+const PAGES = new Set(publicPages);
 
 /** POST /api/analytics { type, path, referrer }: write-only; nothing can be read back from here. */
 export async function POST(request: NextRequest) {

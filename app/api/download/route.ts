@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const release = asked ? app?.releases.find((r) => r.version === asked) : app?.releases[0];
   const target = release ? assetUrl(release) : null;
   if (!app || !release || !target) {
-    return NextResponse.redirect(new URL(app?.page ?? "/download?missing=1", request.url), 302);
+    return NextResponse.redirect(new URL(app?.page ?? "/apps", request.url), 302);
   }
   const userAgent = request.headers.get("user-agent");
   const ip = clientIp(request.headers);
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     try {
       await record({
         type: "download_started",
-        path: app.id === "songyou" ? "/download" : "/apps",
+        path: app.page,
         visitor: visitorId(ip, userAgent ?? ""),
         referrer: referrerHost(request.headers.get("referer"), request.headers.get("host")),
         country: country(request.headers),

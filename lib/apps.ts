@@ -1,6 +1,6 @@
 import { releases as songyouReleases, type Release } from "./releases";
 
-/** The apps on the "Our apps" page. SongYou keeps its own Home and Download pages; the others live here. */
+/** Every app of Lumo Labs. SongYou's releases are in lib/releases.ts, the others' here. */
 export type AppInfo = {
   /** The `app` value in /api/update and /api/download. Never change it: installed apps ask with it. */
   id: string;
@@ -42,7 +42,7 @@ export const apps: AppInfo[] = [
     description: "A clean, personal way to play the music you love, with synced lyrics, moods and Android Auto.",
     points: ["Mixes and moods in your languages", "Synced lyrics and a player that follows the cover", "Android Auto"],
     releases: songyouReleases,
-    page: "/download",
+    page: "/songyou",
   },
   {
     id: "mimi-focus",
@@ -58,7 +58,7 @@ export const apps: AppInfo[] = [
       "No account, no ads",
     ],
     releases: mimiReleases,
-    page: "/apps#mimi-focus",
+    page: "/mimi-focus",
   },
 ];
 

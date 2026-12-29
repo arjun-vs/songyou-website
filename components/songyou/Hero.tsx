@@ -21,15 +21,13 @@ export default function Hero({ version }: { version?: string }) {
           Discover a beautiful music experience designed around the way you listen.
         </motion.p>
         <motion.div {...rise(0.24)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href="/download"><Download className="h-5 w-5" aria-hidden /> Download SongYou</Button>
+          <Button href="#download"><Download className="h-5 w-5" aria-hidden /> Download SongYou</Button>
           <Button href="#discover" variant="ghost">Explore SongYou <ArrowDown className="h-4 w-4" aria-hidden /></Button>
         </motion.div>
         {version && <motion.p {...rise(0.3)} className="mt-4 text-sm text-muted">Free for Android · Version {version}</motion.p>}
         <motion.div {...(reduce ? {} : { initial: { opacity: 0, y: 60 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] } })}
           className="mx-auto mt-14 w-[68vw] max-w-[300px] pb-16 sm:mt-16 sm:pb-24">
-          <div className="float">
-            <PhoneMockup src="/screenshots/home.webp" alt="SongYou Home screen" priority />
-          </div>
+          <PhoneMockup src="/screenshots/home.webp" alt="SongYou Home screen" priority />
         </motion.div>
       </div>
     </section>

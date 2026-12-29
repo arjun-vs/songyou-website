@@ -1,13 +1,12 @@
 import Image from "next/image";
+import { site } from "@/lib/config";
 
-/** The SongYou emblem and the script wordmark: "Song" in white, "You" in lime. */
-export function Wordmark({ size = "text-2xl", emblem = true }: { size?: string; emblem?: boolean }) {
+/** The Lumo Labs mark, an L whose foot ends in a light, with the name. */
+export function Wordmark() {
   return (
-    <span className="inline-flex items-center gap-2.5" aria-label="SongYou">
-      {emblem && <Image src="/logo.svg" alt="" width={34} height={34} className="h-8 w-8" priority />}
-      <span aria-hidden className={`font-script leading-none ${size}`}>
-        Song<span className="text-lime">You</span>
-      </span>
+    <span className="inline-flex items-center gap-2.5">
+      <Image src="/lumo.svg" alt="" width={32} height={32} className="h-8 w-8" priority />
+      <span className="font-display text-xl font-semibold leading-none">{site.name}</span>
     </span>
   );
 }

@@ -13,6 +13,7 @@
   --color-line: rgba(255, 255, 255, 0.08);
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-script: var(--font-sarina), cursive;
+  --font-display: var(--font-bricolage), var(--font-manrope), sans-serif;
 }
 
 html { scroll-behavior: smooth; background: var(--color-ink); color-scheme: dark; }
@@ -28,9 +29,9 @@ body { background: var(--color-ink); color: var(--color-text); font-family: var(
 }
 @keyframes breathe { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 
-/* The phone drifts up and down a few pixels. */
-.float { animation: float 7s ease-in-out infinite; }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+/* A firefly: lit, dark for a moment, lit again. */
+.firefly { width: 6px; height: 6px; border-radius: 50%; background: var(--color-lime); box-shadow: 0 0 14px 4px rgba(215, 244, 91, 0.35); animation: firefly 7s ease-in-out infinite; }
+@keyframes firefly { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.15; } }
 
 /* The big curved band behind the hero. */
 .arc {
@@ -41,5 +42,5 @@ body { background: var(--color-ink); color: var(--color-text); font-family: var(
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .glow, .float { animation: none; }
+  .glow, .firefly { animation: none; }
 }

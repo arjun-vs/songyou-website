@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   // Tailwind runs as a Turbopack loader on every CSS file.
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
+  // Installed SongYou apps and old links still open the Download page.
+  async redirects() {
+    return [{ source: "/download", destination: "/songyou#download", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

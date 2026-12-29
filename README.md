@@ -1,15 +1,15 @@
-# SongYou website
+# Lumo Labs website
 
-The website for SongYou, the Android music app: **Your Music In Your Pocket.**
+The website of Lumo Labs and its Android apps, SongYou and Mimi Focus.
 
-It has four public pages and one private dashboard:
+It has five public pages and one private dashboard:
 
 | Path | What it is |
 |---|---|
-| `/` | Home: what SongYou is, its features and screenshots |
-| `/download` | The latest APK, what's new, and how to install it |
-| `/apps` | Our apps: SongYou and Mimi Focus, each with its download |
-| `/about` | Why SongYou exists, contact, privacy policy and terms |
+| `/` | Home: Lumo Labs and both apps |
+| `/apps` | The list of our apps |
+| `/songyou`, `/mimi-focus` | One page per app: features, download, what's new, install steps |
+| `/about` | Who makes the apps, contact, privacy policy and terms |
 | `/admin` | Private dashboard of visits and downloads (password) |
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide icons and Recharts. Visits and downloads are kept in Postgres (Neon) when it is live, and in a local file database on your own PC.
@@ -63,7 +63,7 @@ The site refuses to start in production without `DATABASE_URL`, so data is never
 1. Upload and share the APK as above.
 2. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, SHA-256, date, notes, and `storage: { googleDrive: "<Drive file id>" }`. Push: Vercel deploys on its own.
 
-The newest release is the one every Download button gets. Older releases stay listed on the Download page.
+The newest release is the one every Download button gets. Older releases stay listed on the app's page. `/download` sends people to `/songyou#download`, because installed SongYou apps open it.
 
 **Mimi Focus** works the same way: its releases are in `lib/apps.ts` and its newest Drive link is `MIMI_APK_DRIVE_LINK`. Its app asks `/api/update?app=mimi-focus`.
 

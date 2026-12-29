@@ -9,7 +9,9 @@ import { Wordmark } from "@/components/shared/Wordmark";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false, follow: false } };
 
-const PAGE_NAMES: Record<string, string> = { "/": "Home", "/download": "Download", "/about": "About" };
+const PAGE_NAMES: Record<string, string> = {
+  "/": "Home", "/apps": "Our apps", "/songyou": "SongYou", "/mimi-focus": "Mimi Focus", "/about": "About", "/download": "Download (old page)",
+};
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ range?: string; error?: string }> }) {
   const { range: asked, error } = await searchParams;
@@ -59,7 +61,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-20 pt-8 sm:px-8">
       <div className="mb-10 flex items-center justify-between">
-        <Wordmark size="text-2xl" />
+        <Wordmark />
         <form action="/api/admin/logout" method="post"><button className="rounded-full border border-line px-4 py-2 text-sm text-muted hover:text-text">Sign out</button></form>
       </div>
       {children}
@@ -71,7 +73,7 @@ function Login({ error }: { error?: string }) {
   return (
     <div className="flex min-h-dvh items-center justify-center px-5">
       <form action="/api/admin/login" method="post" className="w-full max-w-sm rounded-3xl border border-line bg-surface p-8">
-        <Wordmark size="text-2xl" />
+        <Wordmark />
         <h1 className="mt-6 text-xl font-extrabold">Dashboard</h1>
         <label htmlFor="password" className="mt-6 block text-sm text-muted">Password</label>
         <input id="password" name="password" type="password" required autoComplete="current-password" maxLength={200}

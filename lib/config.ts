@@ -1,12 +1,10 @@
-/** Everything about SongYou the site shows, in one place. Change it here, not in the pages. */
+/** Everything about Lumo Labs the site shows, in one place. The apps themselves are in lib/apps.ts. */
 export const site = {
-  name: "SongYou",
-  tagline: "Your Music In Your Pocket.",
-  description:
-    "SongYou is a free Android music app: a clean, personal way to play the music you love, with synced lyrics, moods and Android Auto.",
+  name: "Lumo Labs",
+  tagline: "Small, free Android apps from Kerala",
+  description: "Lumo Labs makes free Android apps: SongYou for your music and Mimi Focus for your study time. No ads, no account.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   contactEmail: "arjunvs.dev@gmail.com",
-  developer: "Developer",
   support: {
     /** Same UPI payee as the app's Support SongYou button. */
     upiId: "arjunvs.vs-9@okhdfcbank",
@@ -16,12 +14,15 @@ export const site = {
 
 export function upiLink() {
   const { upiId, payeeName } = site.support;
-  return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&cu=INR&tn=${encodeURIComponent("Support SongYou")}`;
+  return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&cu=INR&tn=${encodeURIComponent(`Support ${site.name}`)}`;
 }
 
 export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/download", label: "Download" },
   { href: "/apps", label: "Our apps" },
+  { href: "/songyou", label: "SongYou" },
+  { href: "/mimi-focus", label: "Mimi Focus" },
   { href: "/about", label: "About" },
 ];
+
+/** The public pages: in the sitemap, and the only ones whose visits are counted. */
+export const publicPages = ["/", "/apps", "/songyou", "/mimi-focus", "/about"];
