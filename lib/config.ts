@@ -22,5 +22,6 @@ export function upiLink() {
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/download", label: "Download" },
+  { href: "/apps", label: "Our apps" },
   { href: "/about", label: "About" },
 ];

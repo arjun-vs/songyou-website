@@ -7,6 +7,7 @@ export default function Footer() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/download", label: "Download" },
+    { href: "/apps", label: "Our apps" },
     { href: "/about", label: "About" },
     { href: "/about#privacy", label: "Privacy Policy" },
     { href: "/about#disclaimer", label: "Disclaimer" },

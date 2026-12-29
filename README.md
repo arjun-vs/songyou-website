@@ -2,12 +2,13 @@
 
 The website for SongYou, the Android music app: **Your Music In Your Pocket.**
 
-It has three public pages and one private dashboard:
+It has four public pages and one private dashboard:
 
 | Path | What it is |
 |---|---|
 | `/` | Home: what SongYou is, its features and screenshots |
 | `/download` | The latest APK, what's new, and how to install it |
+| `/apps` | Our apps: SongYou and Mimi Focus, each with its download |
 | `/about` | Why SongYou exists, contact, privacy policy and terms |
 | `/admin` | Private dashboard of visits and downloads (password) |
 
@@ -44,6 +45,7 @@ npm run build
    | `ADMIN_SECRET` | At least 24 random characters |
    | `ANALYTICS_SECRET` | At least 24 random characters |
    | `APK_DRIVE_LINK` | The Google Drive share link of the newest APK |
+   | `MIMI_APK_DRIVE_LINK` | The same for Mimi Focus |
 
    For random text, run `openssl rand -hex 24`.
 4. Deploy. The database table is created on the first visit.
@@ -66,6 +68,8 @@ The site refuses to start in production without `DATABASE_URL`, so data is never
 3. Update `APK_DRIVE_LINK` in Vercel as above, then push: Vercel deploys on its own.
 
 The newest release is the one every Download button gets. Older releases stay listed on the Download page.
+
+**Mimi Focus** works the same way: its releases are in `lib/apps.ts` and its newest Drive link is `MIMI_APK_DRIVE_LINK`. Its app asks `/api/update?app=mimi-focus`.
 
 Releases can also be hosted on a public GitHub repository's Releases (set `storage: { github: true }` and `RELEASES_REPO`). The dashboard can then show completed downloads from GitHub's own counts. Drive gives no such count, so the dashboard shows download clicks only.
 

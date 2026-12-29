@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { assetUrl, findRelease, latestRelease } from "@/lib/releases";
+import { findApp } from "@/lib/apps";
+import { assetUrl } from "@/lib/releases";
 import { clientIp, country, isBot, rateLimited, record, referrerHost, visitorId } from "@/lib/analytics";
 
-/** GET /api/download[?version=x.y.z]: counts the start, then sends the browser to the APK file. */
+/** GET /api/download[?app=id][&version=x.y.z]: counts the start, then sends the browser to the APK file. */
 export async function GET(request: NextRequest) {
   const asked = request.nextUrl.searchParams.get("version");
-  const release = asked ? findRelease(asked) : latestRelease();
+  const app = findApp(request.nextUrl.searchParams.get("app"));
+  const release = asked ? app?.releases.find((r) => r.version === asked) : app?.releases[0];
   const target = release ? assetUrl(release) : null;
-  if (!release || !target) {
-    return NextResponse.redirect(new URL("/download?missing=1", request.url), 302);
+  if (!app || !release || !target) {
+    return NextResponse.redirect(new URL(app?.page ?? "/download?missing=1", request.url), 302);
   }
   const userAgent = request.headers.get("user-agent");
   const ip = clientIp(request.headers);
@@ -16,11 +18,12 @@ export async function GET(request: NextRequest) {
     try {
       await record({
         type: "download_started",
-        path: "/download",
+        path: app.id === "songyou" ? "/download" : "/apps",
         visitor: visitorId(ip, userAgent ?? ""),
         referrer: referrerHost(request.headers.get("referer"), request.headers.get("host")),
         country: country(request.headers),
-        version: release.version,
+        // SongYou's versions stay as they were; the others carry the app's name.
+        version: app.id === "songyou" ? release.version : `${app.id} ${release.version}`,
       });
     } catch (error) {
       // A counting problem must never stop the download.
