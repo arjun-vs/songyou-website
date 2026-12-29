@@ -1,6 +1,6 @@
 /**
  * SongYou releases, newest first. To ship a new version:
- * 1. Attach the APK to a GitHub release tagged `v<version>` in RELEASES_REPO.
+ * 1. Attach the APK to a GitHub release of this repository, tagged `songyou-v<version>`.
  * 2. Add an entry at the top of this list and deploy.
  * The first entry is the one the Download button serves.
  */
@@ -16,10 +16,11 @@ export type Release = {
   /** SHA-256 of the APK file, lowercase hex. The app checks it before installing an update. */
   sha256: string;
   /**
-   * Where the APK is stored. Either a Google Drive file shared as "Anyone with the link",
-   * given by its share link or file id, or a GitHub release in RELEASES_REPO tagged v<version>.
+   * Where the APK is stored: the tag of a GitHub release of this repository, which downloads at once,
+   * or (older releases) a Google Drive file shared as "Anyone with the link", where some people
+   * get Drive's virus scan page first.
    */
-  storage: { googleDrive: string } | { github: true };
+  storage: { googleDrive: string } | { githubTag: string };
 };
 
 export const releases: Release[] = [
@@ -30,7 +31,7 @@ export const releases: Release[] = [
     sha256: "6c7655c4fd8a226c654b5422b4037f216b7cbe2f78a338c2463c3057facc5a70",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
-    storage: { googleDrive: "1Q7P_Xp_eWdkvt7joW4d6qpOnxGet3zgN" },
+    storage: { githubTag: "songyou-v0.1.5" },
     notes: [
       "Spotify playlists, playlist links and Liked songs keep loading when Spotify refuses song details.",
       "Shared Spotify song links show their artists again.",
@@ -110,7 +111,7 @@ export const releases: Release[] = [
   },
 ];
 
-export const releasesRepo = process.env.RELEASES_REPO || "arjun-vs/songyou-releases";
+export const releasesRepo = "arjun-vs/songyou-website";
 
 export function latestRelease(): Release | undefined {
   return releases[0];
@@ -128,7 +129,7 @@ export function assetUrl(release: Release): string | null {
     // confirm=t skips Drive's "can't scan large files for viruses" page, so the download starts at once.
     return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
   }
-  return `https://github.com/${releasesRepo}/releases/download/v${release.version}/${release.apkFile}`;
+  return `https://github.com/${releasesRepo}/releases/download/${release.storage.githubTag}/${release.apkFile}`;
 }
 
 /** The file id from a Drive share link (".../file/d/<id>/view", "...?id=<id>") or a bare id. */

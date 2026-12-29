@@ -1,9 +1,16 @@
-import { formatCount, publicCounts } from "@/lib/counts";
+import { appCounts, formatCount } from "@/lib/counts";
 
-/** "318 downloads", from the site's own analytics. Hidden at zero or if the numbers can't be read. */
-export async function DownloadCount({ app, className = "" }: { app: string; className?: string }) {
-  const counts = await publicCounts();
-  const value = counts ? (app === "songyou" ? counts.songyou : counts.mimi) : 0;
-  if (!value) return null;
-  return <p className={`text-sm text-muted ${className}`}><span className="font-semibold tabular-nums text-text">{formatCount(value)}</span> {value === 1 ? "download" : "downloads"} so far</p>;
+/** "1,204 visitors · 318 downloads so far", from the site's own analytics. Hidden if the numbers can't be read. */
+export async function AppCounts({ app, className = "" }: { app: { id: string; page: string }; className?: string }) {
+  const counts = await appCounts(app);
+  if (!counts) return null;
+  return (
+    <p className={`text-sm text-muted ${className}`}>
+      <Count value={counts.visitors} label="visitor" /> · <Count value={counts.downloads} label="download" /> so far
+    </p>
+  );
+}
+
+function Count({ value, label }: { value: number; label: string }) {
+  return <><span className="font-semibold tabular-nums text-text">{formatCount(value)}</span> {value === 1 ? label : `${label}s`}</>;
 }

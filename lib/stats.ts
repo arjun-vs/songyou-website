@@ -1,6 +1,5 @@
 import "server-only";
 import { db } from "./database";
-import { githubDownloadCounts } from "./downloads";
 import { publicPages } from "./config";
 
 export const RANGES = { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days", all: "All time" } as const;
@@ -44,7 +43,6 @@ export async function loadStats(range: Range) {
   const sources = await query(`SELECT coalesce(referrer, 'Direct') AS source, count(*) AS visitors FROM events WHERE type = 'unique_visitor' AND created_at >= ${from} GROUP BY 1 ORDER BY 2 DESC LIMIT 10`);
   const countries = await query(`SELECT coalesce(country, '??') AS country, count(*) AS visitors FROM events WHERE type = 'unique_visitor' AND created_at >= ${from} GROUP BY 1 ORDER BY 2 DESC LIMIT 10`);
   const versions = await query(`SELECT version, count(*) AS downloads FROM events WHERE type = 'download_started' AND created_at >= ${from} GROUP BY 1 ORDER BY 1 DESC`);
-  const github = await githubDownloadCounts();
   const visitors = n(totals?.visitors);
   return {
     views: n(totals?.views),
@@ -56,13 +54,11 @@ export async function loadStats(range: Range) {
     downloadsWeek: n(totals?.downloads_week),
     downloadsMonth: n(totals?.downloads_month),
     conversion: visitors ? Math.min(100, (n(totals?.downloaders) / visitors) * 100) : 0,
-    completed: github.ok ? Object.values(github.byVersion).reduce((a, b) => a + b, 0) : null,
-    completedByVersion: github.byVersion,
     daily: daily.map((d) => ({ day: String(d.day), views: n(d.views), visitors: n(d.visitors), downloads: n(d.downloads) })),
     pages: [...publicPages, "/download"].map((path) => ({ path, views: n(pages.find((p) => p.path === path)?.views) })),
     sources: sources.map((s) => ({ source: String(s.source), visitors: n(s.visitors) })),
     countries: countries.map((c) => ({ country: String(c.country), visitors: n(c.visitors) })),
-    versions: versions.map((v) => ({ version: String(v.version ?? "?"), downloads: n(v.downloads), completed: github.byVersion[String(v.version)] ?? null })),
+    versions: versions.map((v) => ({ version: String(v.version ?? "?"), downloads: n(v.downloads) })),
   };
 }
 export type Stats = Awaited<ReturnType<typeof loadStats>>;

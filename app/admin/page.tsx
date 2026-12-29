@@ -48,7 +48,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </section>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <RankList title="Popular pages" rows={stats.pages.map((p) => ({ label: PAGE_NAMES[p.path] ?? p.path, value: p.views }))} />
-        <RankList title="Downloads by version" rows={stats.versions.map((v) => ({ label: v.version.includes(" ") ? v.version : `v${v.version}`, value: v.downloads, note: v.completed === null ? undefined : `${v.completed} completed` }))} />
+        <RankList title="Downloads by version" rows={stats.versions.map((v) => ({ label: v.version.includes(" ") ? v.version : `v${v.version}`, value: v.downloads }))} />
         <RankList title="Where visitors come from" rows={stats.sources.map((s) => ({ label: s.source, value: s.visitors }))} />
         <RankList title="Countries" rows={stats.countries.map((c) => ({ label: c.country === "??" ? "Unknown" : c.country, value: c.visitors }))} />
       </div>

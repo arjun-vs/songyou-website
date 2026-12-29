@@ -7,7 +7,6 @@ export default function OverviewCards({ stats, rangeLabel }: { stats: Stats; ran
     { label: "Page views", value: fmt(stats.views), note: rangeLabel },
     { label: "Unique visitors", value: fmt(stats.visitors), note: "One per person per day" },
     { label: "Download clicks", value: fmt(stats.downloads), note: rangeLabel },
-    { label: "Completed downloads", value: stats.completed === null ? "n/a" : fmt(stats.completed), note: stats.completed === null ? "Not available for Drive files" : "All time, counted by GitHub" },
     { label: "Downloads today", value: fmt(stats.downloadsToday), note: "Download clicks" },
     { label: "This week", value: fmt(stats.downloadsWeek), note: "Last 7 days" },
     { label: "This month", value: fmt(stats.downloadsMonth), note: "Last 30 days" },

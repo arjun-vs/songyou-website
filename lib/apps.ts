@@ -23,8 +23,7 @@ const mimiReleases: Release[] = [
     sha256: "6e6b68d9d271911bbb5f44cfde71b9997ca94352df3c9a8a5177cf95c8b12448",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
-    // The newest release's Drive share link is the MIMI_APK_DRIVE_LINK setting in Vercel.
-    storage: { googleDrive: process.env.MIMI_APK_DRIVE_LINK ?? "" },
+    storage: { githubTag: "mimi-focus-v0.11.0" },
     notes: [
       "YouTube study channels: choose the channels you learn from, and only their videos open while you focus.",
       "Updates arrive inside the app: Mimi tells you when a new version is ready.",

@@ -44,7 +44,6 @@ npm run build
    | `ADMIN_PASSWORD` | At least 12 characters |
    | `ADMIN_SECRET` | At least 24 random characters |
    | `ANALYTICS_SECRET` | At least 24 random characters |
-   | `MIMI_APK_DRIVE_LINK` | The same for Mimi Focus |
 
    For random text, run `openssl rand -hex 24`.
 4. Deploy. The database table is created on the first visit.
@@ -53,21 +52,18 @@ The site refuses to start in production without `DATABASE_URL`, so data is never
 
 ## Ship a new version of the app
 
-**Same version, new build** (a fix to the APK only):
+1. Attach the APK to a new GitHub release of this repository:
+   `gh release create songyou-v0.1.6 SongYou-v0.1.6.apk -R arjun-vs/songyou-website --title "SongYou 0.1.6"`
+2. In `lib/releases.ts`, add the release at the **top** of the list: version, file name, size in bytes, SHA-256 (`sha256sum` of the APK), date, notes, and `storage: { githubTag: "songyou-v0.1.6" }`.
+3. Push: Vercel deploys on its own.
 
-1. Upload the new APK to Google Drive and share it as **Anyone with the link can view**.
-2. In `lib/releases.ts`, update that release's Drive file id, `sizeBytes` and `sha256` (run `sha256sum` on the APK) and push. The app's in-app update refuses a file whose size or checksum doesn't match.
-
-**New version** (new number, size or notes):
-
-1. Upload and share the APK as above.
-2. In `lib/releases.ts`, add the new release at the **top** of the list: version, file name, size in bytes, SHA-256, date, notes, and `storage: { googleDrive: "<Drive file id>" }`. Push: Vercel deploys on its own.
+The app's in-app update refuses a file whose size or checksum doesn't match, so update both if you ever replace an APK.
 
 The newest release is the one every Download button gets. Older releases stay listed on the app's page. `/download` sends people to `/songyou#download`, because installed SongYou apps open it.
 
-**Mimi Focus** works the same way: its releases are in `lib/apps.ts` and its newest Drive link is `MIMI_APK_DRIVE_LINK`. Its app asks `/api/update?app=mimi-focus`.
+**Mimi Focus** works the same way: its releases are in `lib/apps.ts`, tagged `mimi-focus-v<version>`. Its app asks `/api/update?app=mimi-focus`.
 
-Releases can also be hosted on a public GitHub repository's Releases (set `storage: { github: true }` and `RELEASES_REPO`). The dashboard can then show completed downloads from GitHub's own counts. Drive gives no such count, so the dashboard shows download clicks only.
+Older SongYou releases are still on Google Drive.
 
 ## Privacy
 

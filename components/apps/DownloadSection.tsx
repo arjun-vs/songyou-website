@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { Button } from "@/components/shared/Button";
-import { DownloadCount } from "@/components/shared/Counts";
+import { AppCounts } from "@/components/shared/Counts";
 import type { AppInfo } from "@/lib/apps";
 import { site } from "@/lib/config";
 import { assetUrl, formatDate, formatSize } from "@/lib/releases";
@@ -54,7 +54,7 @@ export function DownloadSection({ app, installNote }: { app: AppInfo; installNot
             ) : (
               <p className="rounded-xl border border-line bg-surface px-5 py-3 text-muted" role="status">The download is on its way. Check back soon.</p>
             )}
-            <DownloadCount app={app.id} />
+            <AppCounts app={app} />
           </div>
           <p className="mt-6 text-sm leading-relaxed text-muted">
             By downloading {app.name} you agree to the <Link href="/about#terms" className="underline underline-offset-4 hover:text-lime">terms</Link> and{" "}

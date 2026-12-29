@@ -1,17 +1,22 @@
 import "server-only";
 import { db } from "./database";
 
-/** All-time visitors of the site and downloads per app. Null when the database can't be read, so the counts just don't show. */
-export async function publicCounts(): Promise<{ visitors: number; songyou: number; mimi: number } | null> {
+/** Until Lumo Labs got its own home page, "/" and "/download" were SongYou's pages. */
+const LUMO_HOME_SINCE = "2026-12-29T13:06:00+05:30";
+
+/** All-time visitors of an app's page and its downloads. Null when the database can't be read, so the counts just don't show. */
+export async function appCounts(app: { id: string; page: string }): Promise<{ visitors: number; downloads: number } | null> {
+  const songyou = app.id === "songyou";
   try {
     const query = await db();
-    const [row] = await query(`
-      SELECT
-        count(*) FILTER (WHERE type = 'unique_visitor') AS visitors,
-        count(*) FILTER (WHERE type = 'download_started' AND version NOT LIKE 'mimi-focus %') AS songyou,
-        count(*) FILTER (WHERE type = 'download_started' AND version LIKE 'mimi-focus %') AS mimi
-      FROM events`);
-    return { visitors: Number(row?.visitors ?? 0), songyou: Number(row?.songyou ?? 0), mimi: Number(row?.mimi ?? 0) };
+    const [row] = await query(
+      `SELECT
+        count(DISTINCT visitor) FILTER (WHERE type = 'page_view' AND (path = $1${songyou ? ` OR path = '/download' OR (path = '/' AND created_at < '${LUMO_HOME_SINCE}')` : ""})) AS visitors,
+        count(*) FILTER (WHERE type = 'download_started' AND ${songyou ? "version NOT LIKE 'mimi-focus %'" : "version LIKE $2 || ' %'"}) AS downloads
+      FROM events`,
+      songyou ? [app.page] : [app.page, app.id],
+    );
+    return { visitors: Number(row?.visitors ?? 0), downloads: Number(row?.downloads ?? 0) };
   } catch {
     return null;
   }
