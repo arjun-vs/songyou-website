@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const AWAY = "mimi-away";
@@ -13,12 +14,22 @@ function isAway() {
 }
 
 /**
- * Mimi flies in once from the left and waits in the corner with a small invitation. She comes only
- * after a visitor has looked around, and leaves while the download or the treat section is on screen.
+ * Mimi flies in from a random place when a page opens and lands in the corner with a small invitation.
+ * She flies away while the download or the treat section is on screen, and returns after it.
  */
+type Spot = { x: number; y: number };
+
+/** Somewhere just outside the screen, on its left or top edge, measured from the corner she lands in. */
+function outside(): Spot {
+  const { innerWidth: w, innerHeight: h } = window;
+  return Math.random() < 0.5 ? { x: -w, y: -Math.random() * h * 0.8 } : { x: -Math.random() * w * 0.8, y: -h };
+}
+
 export function FlyingMimi() {
   const reduce = useReducedMotion();
-  const [here, setHere] = useState(false);
+  const path = usePathname();
+  /** Where she comes from and where she goes to; null while she is not here. */
+  const [trip, setTrip] = useState<{ from: Spot; to: Spot } | null>(null);
 
   useEffect(() => {
     const check = () => {
@@ -26,27 +37,34 @@ export function FlyingMimi() {
         const box = document.getElementById(id)?.getBoundingClientRect();
         return box && box.top < window.innerHeight && box.bottom > 0;
       });
-      setHere(window.scrollY > window.innerHeight * 0.8 && !busy && !isAway());
+      const here = !busy && !isAway();
+      setTrip((now) => (here ? now ?? { from: outside(), to: outside() } : null));
     };
-    window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
-  }, []);
+    let ready = false;
+    const onScroll = () => { if (ready) check(); };
+    // The page gets a moment to settle before she comes.
+    const timer = setTimeout(() => { ready = true; check(); }, 900);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+  }, [path]);
 
   function leave() {
     try { localStorage.setItem(AWAY, "1"); } catch { /* She may come back on the next page. */ }
-    setHere(false);
+    setTrip(null);
   }
 
   return (
     <AnimatePresence>
-      {here && (
+      {trip && (
         <motion.aside
           aria-label="Support us"
           className="fixed bottom-4 right-4 z-30 flex items-center sm:bottom-6 sm:right-6"
-          initial={reduce ? { opacity: 0 } : { x: "-100vw", y: -60 }}
-          animate={reduce ? { opacity: 1 } : { x: 0, y: [-60, -150, -40, -90, 0] }}
-          exit={{ opacity: 0, transition: { duration: 0.2 } }}
-          transition={{ duration: reduce ? 0.2 : 2.6, ease: "easeInOut" }}
+          initial={reduce ? { opacity: 0 } : trip.from}
+          animate={reduce ? { opacity: 1 } : { x: [trip.from.x, trip.from.x * 0.55, trip.from.x * 0.2, 0], y: [trip.from.y, trip.from.y * 0.75 + 50, trip.from.y * 0.25 - 60, 0] }}
+          exit={reduce
+            ? { opacity: 0, transition: { duration: 0.2 } }
+            : { x: trip.to.x, y: trip.to.y, pointerEvents: "none", transition: { duration: 1.3, ease: "easeIn" } }}
+          transition={{ duration: reduce ? 0.2 : 2.8, ease: "easeInOut" }}
         >
           <Link href="/#treat" onClick={leave} className="group flex items-center">
             <motion.span
