@@ -64,6 +64,16 @@ The newest release is the one every Download button gets. `/download` sends peop
 **Mimi Focus** works the same way: its releases are in `lib/apps.ts`, tagged `mimi-focus-v<version>`. Its app asks `/api/update?app=mimi-focus`.
 
 
+## Add a new app
+
+1. `lib/apps.ts`: add the app to `apps`, with its releases. Never change its `id` later: installed apps ask for updates with it. `/apps`, `/api/update?app=<id>`, `/api/download?app=<id>` and the counts work from this entry.
+2. `public/apps/<id>.svg`: its icon. `public/screenshots/`: its screenshots.
+3. `app/<id>/page.tsx` and `app/<id>/opengraph-image.tsx`: its page. Copy the ones in `app/mimi-focus/` and change the words and pictures.
+4. `lib/config.ts`: add the page to `nav` and `publicPages`. Without `publicPages`, its visits are not counted and it is missing from the sitemap.
+5. `app/admin/page.tsx`: add its name to `PAGE_NAMES`.
+6. Words that name the apps one by one: `app/page.tsx` (home page), `app/apps/page.tsx` and `site.description` in `lib/config.ts`. Check that the privacy policy in `app/about/page.tsx` is also true for the new app.
+7. Attach its APK to a GitHub release of this repository, tagged `<id>-v<version>`.
+
 ## How many people use SongYou
 
 The app posts `{"app":"songyou","count":["now","day"]}` to `/api/count`; the dashboard shows the totals. The phone remembers which periods it was counted in, so no id is sent. Each server writes at most twice per half hour, so the free database can sleep in between. If Neon's free hours still run short, set `COUNT_NOW=off` in Vercel: the day, week and month totals go on.
