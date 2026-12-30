@@ -96,6 +96,16 @@ export default function MimiPage() {
         </div>
       </section>
 
+      <section className="border-t border-line px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl font-semibold tracking-tight">Mimi wants to get onto Google Play</h2>
+            <p className="mt-4 text-pretty text-lg leading-relaxed text-muted">Google asks for 12 people who test the app for 14 days first. Will you be one of them?</p>
+          </div>
+          <Button href="/mimi-focus/testers">Become a tester</Button>
+        </div>
+      </section>
+
       <DownloadSection app={app} installNote="If Android won't let you switch on Mimi's Accessibility permission, open App info for Mimi Focus, tap the three dots and choose Allow restricted settings" />
     </>
   );

@@ -5,22 +5,24 @@ import { loadUse } from "@/lib/usage";
 import { loadStats, RANGES, type Range } from "@/lib/stats";
 import OverviewCards from "@/components/analytics/OverviewCards";
 import { DownloadChart, TrafficChart } from "@/components/analytics/Charts";
+import Testers from "@/components/analytics/Testers";
+import { loadTesters } from "@/lib/testers";
 import RankList from "@/components/analytics/RankList";
 import { Wordmark } from "@/components/shared/Wordmark";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false, follow: false } };
 
 const PAGE_NAMES: Record<string, string> = {
-  "/": "Home", "/apps": "Our apps", "/songyou": "SongYou", "/mimi-focus": "Mimi Focus", "/about": "About", "/download": "Download (old page)",
+  "/": "Home", "/apps": "Our apps", "/songyou": "SongYou", "/mimi-focus": "Mimi Focus", "/mimi-focus/testers": "Mimi testers", "/mimi-focus/privacy": "Mimi privacy", "/about": "About", "/download": "Download (old page)",
 };
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ range?: string; error?: string }> }) {
   const { range: asked, error } = await searchParams;
   if (!(await isAdmin())) return <Login error={error} />;
   const range: Range = asked && asked in RANGES ? (asked as Range) : "30d";
-  let stats, use;
+  let stats, use, testers;
   try {
-    [stats, use] = await Promise.all([loadStats(range), loadUse("songyou")]);
+    [stats, use, testers] = await Promise.all([loadStats(range), loadUse("songyou"), loadTesters()]);
   } catch (e) {
     console.error(e);
     return <Shell><p className="rounded-2xl border border-line bg-surface p-6 text-muted">The analytics database can&apos;t be reached right now. Check DATABASE_URL.</p></Shell>;
@@ -50,6 +52,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </dl>
         <p className="mt-4 text-xs text-muted">Counted from version 0.1.6 on, without any id. &quot;Listening now&quot; is music played in the last half hour, and the numbers move every half hour. Days start at 5:30 am India time. People who are offline or turned the count off are missing.</p>
       </section>
+      <Testers testers={testers} />
       <div className="mt-6"><OverviewCards stats={stats} rangeLabel={RANGES[range]} /></div>
       <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-sm font-bold">Visits per day</h2>

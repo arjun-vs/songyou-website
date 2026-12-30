@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * One small table of events and one of app totals. On the server it is Neon Postgres (DATABASE_URL);
+ * Small tables: events, app totals, and the people who test an app. On the server it is Neon Postgres (DATABASE_URL);
  * on a developer's PC without DATABASE_URL it is a local PGlite file in .data/.
  */
 type Row = Record<string, unknown>;
@@ -28,6 +28,14 @@ CREATE TABLE IF NOT EXISTS app_use (
   key TEXT NOT NULL,
   uses BIGINT NOT NULL,
   PRIMARY KEY (app, period, key)
+);
+CREATE TABLE IF NOT EXISTS testers (
+  id BIGSERIAL PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new',
+  joined_on DATE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 `;
 

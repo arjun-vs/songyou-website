@@ -12,6 +12,12 @@ export const site = {
   },
 };
 
+/** The closed test of Mimi Focus on Google Play. */
+export const mimiTest = {
+  /** The "Join on Android/web" link from Play Console. Empty until the test is open: then the join step is hidden. */
+  joinUrl: "",
+};
+
 /** A UPI payment link. Without an amount, the visitor types one in their UPI app. */
 export function upiLink(amount?: number | null) {
   const { upiId, payeeName } = site.support;
@@ -26,4 +32,4 @@ export const nav = [
 ];
 
 /** The public pages: in the sitemap, and the only ones whose visits are counted. */
-export const publicPages = ["/", "/apps", "/songyou", "/mimi-focus", "/about"];
+export const publicPages = ["/", "/apps", "/songyou", "/mimi-focus", "/mimi-focus/testers", "/mimi-focus/privacy", "/about"];
