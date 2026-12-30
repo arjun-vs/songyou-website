@@ -31,26 +31,13 @@ export const releases: Release[] = [
     sha256: "caa0ac38f74c8db833ea4328ffd82e6945593f0ce3254deb58637fcfd8915204",
     releasedOn: "2026-12-30",
     minAndroid: "Android 8.0 or newer",
-    storage: { googleDrive: "1-wIro-rkDGIbHoRIbMXKZcThFk4AlDf2" },
+    storage: { githubTag: "songyou-v0.1.7" },
     notes: [
       "Android Auto: Recently played and Downloaded open as lists.",
       "Android Auto: a choice that brings no songs keeps your music playing and shows a short message.",
       "Android Auto: covers are no longer cut off.",
       "Settings, Car: how to make SongYou appear in Android Auto.",
       "Also new since 0.1.5: a visualizer that follows the real sound, a volume bar and download key on Now Playing, and MP3s in the Music folder.",
-    ],
-  },
-  {
-    version: "0.1.5",
-    apkFile: "SongYou-v0.1.5.apk",
-    sizeBytes: 102_995_749,
-    sha256: "6c7655c4fd8a226c654b5422b4037f216b7cbe2f78a338c2463c3057facc5a70",
-    releasedOn: "2026-12-29",
-    minAndroid: "Android 8.0 or newer",
-    storage: { githubTag: "songyou-v0.1.5" },
-    notes: [
-      "Spotify playlists, playlist links and Liked songs keep loading when Spotify refuses song details.",
-      "Shared Spotify song links show their artists again.",
     ],
   },
 ];

@@ -59,11 +59,10 @@ The site refuses to start in production without `DATABASE_URL`, so data is never
 
 The app's in-app update refuses a file whose size or checksum doesn't match, so update both if you ever replace an APK.
 
-The newest release is the one every Download button gets. Older releases stay listed on the app's page. `/download` sends people to `/songyou#download`, because installed SongYou apps open it.
+The newest release is the one every Download button gets. `/download` sends people to `/songyou#download`, because installed SongYou apps open it.
 
 **Mimi Focus** works the same way: its releases are in `lib/apps.ts`, tagged `mimi-focus-v<version>`. Its app asks `/api/update?app=mimi-focus`.
 
-Older SongYou releases are still on Google Drive.
 
 ## How many people use SongYou
 
