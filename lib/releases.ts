@@ -25,19 +25,20 @@ export type Release = {
 
 export const releases: Release[] = [
   {
-    version: "0.1.7",
-    apkFile: "SongYou-v0.1.7.apk",
-    sizeBytes: 103_988_774,
-    sha256: "caa0ac38f74c8db833ea4328ffd82e6945593f0ce3254deb58637fcfd8915204",
+    version: "0.1.8",
+    apkFile: "SongYou-v0.1.8.apk",
+    sizeBytes: 104_127_686,
+    sha256: "5c48a46a4f560ecfd6b86e5e3db3f127028187a4ed319ac2ce923ad9c9c29ab1",
     releasedOn: "2026-12-30",
     minAndroid: "Android 8.0 or newer",
-    storage: { githubTag: "songyou-v0.1.7" },
+    storage: { githubTag: "songyou-v0.1.8" },
     notes: [
-      "Android Auto: Recently played and Downloaded open as lists.",
-      "Android Auto: a choice that brings no songs keeps your music playing and shows a short message.",
-      "Android Auto: covers are no longer cut off.",
-      "Settings, Car: how to make SongYou appear in Android Auto.",
-      "Also new since 0.1.5: a visualizer that follows the real sound, a volume bar and download key on Now Playing, and MP3s in the Music folder.",
+      "Songs play again after a change at YouTube left many of them loading. Please update.",
+      "Offline mix: your most played songs stay on your phone, downloaded on Wi-Fi only.",
+      "Playlists made from your listening, and a monthly recap you can share.",
+      "A new equalizer page, and the mini player now shows in landscape.",
+      "Backups now include your loved songs, name and song languages. Export a new backup: older ones do not have them.",
+      "If the visualizer stops moving, the app tells you why.",
     ],
   },
 ];
