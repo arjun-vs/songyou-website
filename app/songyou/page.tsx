@@ -24,7 +24,7 @@ export default function SongYouPage() {
       <Introduction />
       <FeatureShowcase />
       <AppPreview />
-      <DownloadSection app={app} />
+      <DownloadSection app={app} installNote="For Android Auto: it hides apps that are not from the Play Store until you allow them. In the phone's Android Auto settings, tap Version, tap the version details 10 times and confirm, then open the three-dot menu, Developer settings, and turn on Unknown sources. It allows other media apps too, so keep only apps you trust. (Apple CarPlay works with iPhones only.)" />
     </>
   );
 }
