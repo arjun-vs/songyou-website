@@ -23,7 +23,7 @@ const mimiReleases: Release[] = [
     sha256: "6e6b68d9d271911bbb5f44cfde71b9997ca94352df3c9a8a5177cf95c8b12448",
     releasedOn: "2026-12-29",
     minAndroid: "Android 8.0 or newer",
-    storage: { githubTag: "mimi-focus-v0.11.0" },
+    storage: { googleDrive: "1k0_bJ1gmeBf_AJj2TDZC_ULPCIU6kKsa" },
     notes: [
       "YouTube study channels: choose the channels you learn from, and only their videos open while you focus.",
       "Updates arrive inside the app: Mimi tells you when a new version is ready.",

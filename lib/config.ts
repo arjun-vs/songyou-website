@@ -4,7 +4,7 @@ export const site = {
   tagline: "Small, free Android apps from Kerala",
   description: "Lumo Labs makes free Android apps: SongYou for your music and Mimi Focus for your study time. No ads, no account.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
-  contactEmail: "arjunvs.dev@gmail.com",
+  contactEmail: "lumolabsdev@gmail.com",
   support: {
     /** Same UPI payee as the app's Support SongYou button. */
     upiId: "arjunvs.vs-9@okhdfcbank",
