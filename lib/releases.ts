@@ -25,20 +25,19 @@ export type Release = {
 
 export const releases: Release[] = [
   {
-    version: "0.1.8",
-    apkFile: "SongYou-v0.1.8.apk",
-    sizeBytes: 104_127_686,
-    sha256: "5c48a46a4f560ecfd6b86e5e3db3f127028187a4ed319ac2ce923ad9c9c29ab1",
-    releasedOn: "2026-12-30",
+    version: "0.1.9",
+    apkFile: "SongYou-v0.1.9.apk",
+    sizeBytes: 104_158_674,
+    sha256: "34847361d15325102c71107a45df383d9d74aee427d5ddd7dcb8d9e7d43b6a9e",
+    releasedOn: "2026-12-31",
     minAndroid: "Android 8.0 or newer",
-    storage: { githubTag: "songyou-v0.1.8" },
+    storage: { githubTag: "songyou-v0.1.9" },
     notes: [
-      "Songs play again after a change at YouTube left many of them loading. Please update.",
-      "Offline mix: your most played songs stay on your phone, downloaded on Wi-Fi only.",
-      "Playlists made from your listening, and a monthly recap you can share.",
-      "A new equalizer page, and the mini player now shows in landscape.",
+      "Share SongYou with a friend: You, About SongYou.",
+      "Something not working? Report a problem now writes the email for you.",
+      "Buy me a coffee opens your UPI app again.",
+      "New since 0.1.7: songs play again after a change at YouTube, offline mix, playlists made from your listening, a monthly recap and a new equalizer page.",
       "Backups now include your loved songs, name and song languages. Export a new backup: older ones do not have them.",
-      "If the visualizer stops moving, the app tells you why.",
     ],
   },
 ];
