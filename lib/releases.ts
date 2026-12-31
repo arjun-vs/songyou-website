@@ -16,6 +16,11 @@ export type Release = {
   /** SHA-256 of the APK file, lowercase hex. The app checks it before installing an update. */
   sha256: string;
   /**
+   * Only for a special release: the words of the notification that the app (1.0.0 or newer) shows
+   * once, by language code. English is needed; it stands in for a language that is missing.
+   */
+  special?: { en: SpecialNews } & Partial<Record<"de" | "es" | "fr" | "it" | "pt", SpecialNews>>;
+  /**
    * Where the APK is stored: the tag of a GitHub release of this repository, which downloads at once,
    * or (older releases) a Google Drive file shared as "Anyone with the link", where some people
    * get Drive's virus scan page first.
@@ -23,22 +28,32 @@ export type Release = {
   storage: { googleDrive: string } | { githubTag: string };
 };
 
+type SpecialNews = { title: string; text: string };
+
 export const releases: Release[] = [
   {
-    version: "0.1.9",
-    apkFile: "SongYou-v0.1.9.apk",
-    sizeBytes: 104_158_674,
-    sha256: "34847361d15325102c71107a45df383d9d74aee427d5ddd7dcb8d9e7d43b6a9e",
+    version: "1.0.0",
+    apkFile: "SongYou-v1.0.0.apk",
+    sizeBytes: 104_336_670,
+    sha256: "efe5531f117b2507b032a574a0e121c9de76513c4d0ffc7807eca8307331dd52",
     releasedOn: "2026-12-31",
     minAndroid: "Android 8.0 or newer",
-    storage: { githubTag: "songyou-v0.1.9" },
+    storage: { githubTag: "songyou-v1.0.0" },
     notes: [
-      "Share SongYou with a friend: You, About SongYou.",
-      "Something not working? Report a problem now writes the email for you.",
-      "Buy me a coffee opens your UPI app again.",
-      "New since 0.1.7: songs play again after a change at YouTube, offline mix, playlists made from your listening, a monthly recap and a new equalizer page.",
-      "Backups now include your loved songs, name and song languages. Export a new backup: older ones do not have them.",
+      "A New Year surprise update. Open SongYou when 2027 begins!",
+      "Better suggestions, with fewer songs that repeat.",
+      "The player can be swiped out of the notifications again after you pause.",
+      "SongYou can tell you when a special update is out. Turn it off in Settings, Special updates.",
+      "Backups now include everything new in this version. Export a new one after the New Year.",
     ],
+    special: {
+      en: { title: "A New Year surprise from SongYou!", text: "Something is waiting for you. Update now!" },
+      de: { title: "Eine Neujahrsüberraschung von SongYou!", text: "Etwas wartet auf dich. Jetzt aktualisieren!" },
+      es: { title: "¡Una sorpresa de Año Nuevo de SongYou!", text: "Algo te espera. ¡Actualiza ahora!" },
+      fr: { title: "Une surprise de Nouvel An de SongYou !", text: "Quelque chose vous attend. Mettez à jour maintenant !" },
+      it: { title: "Una sorpresa di Capodanno da SongYou!", text: "Qualcosa ti aspetta. Aggiorna ora!" },
+      pt: { title: "Uma surpresa de Ano Novo do SongYou!", text: "Algo espera por você. Atualize agora!" },
+    },
   },
 ];
 

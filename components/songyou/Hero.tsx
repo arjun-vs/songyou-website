@@ -5,7 +5,7 @@ import { Button } from "@/components/shared/Button";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import ListeningNow from "@/components/songyou/ListeningNow";
 
-export default function Hero({ version }: { version?: string }) {
+export default function Hero({ version, newYear }: { version?: string; newYear?: number | null }) {
   const reduce = useReducedMotion();
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const } };
@@ -26,6 +26,7 @@ export default function Hero({ version }: { version?: string }) {
           <Button href="#discover" variant="ghost">Explore SongYou <ArrowDown className="h-4 w-4" aria-hidden /></Button>
         </motion.div>
         {version && <motion.p {...rise(0.3)} className="mt-4 text-sm text-muted">Free for Android · Version {version}</motion.p>}
+        {newYear && <motion.p {...rise(0.34)} className="mt-3"><a href="#new-year" className="font-bold text-lime underline-offset-4 hover:underline">A New Year surprise is waiting</a></motion.p>}
         <ListeningNow />
         <motion.div {...(reduce ? {} : { initial: { opacity: 0, y: 60 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] } })}
           className="mx-auto mt-14 w-[68vw] max-w-[300px] pb-16 sm:mt-16 sm:pb-24">

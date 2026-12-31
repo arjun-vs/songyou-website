@@ -21,6 +21,7 @@ export function GET(request: NextRequest) {
       version: release.version,
       notes: release.notes.map((line) => `- ${line}`).join("\n"),
       page: `${origin}${app.page}`,
+      ...(release.special && { special: release.special }),
       apk: available
         ? {
             name: release.apkFile,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/songyou/Hero";
+import NewYear, { newYearSeason } from "@/components/songyou/NewYear";
 import Introduction from "@/components/songyou/Introduction";
 import FeatureShowcase from "@/components/songyou/FeatureShowcase";
 import AppPreview from "@/components/songyou/AppPreview";
@@ -18,9 +19,11 @@ export const metadata: Metadata = {
 export const revalidate = 1800;
 
 export default function SongYouPage() {
+  const year = newYearSeason();
   return (
     <>
-      <Hero version={app.releases[0]?.version} />
+      <Hero version={app.releases[0]?.version} newYear={year} />
+      {year !== null && <NewYear year={year} />}
       <Introduction />
       <FeatureShowcase />
       <AppPreview />

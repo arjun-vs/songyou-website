@@ -33,6 +33,10 @@ body { background: var(--color-ink); color: var(--color-text); font-family: var(
 .firefly { width: 6px; height: 6px; border-radius: 50%; background: var(--color-lime); box-shadow: 0 0 14px 4px rgba(215, 244, 91, 0.35); animation: firefly 7s ease-in-out infinite; }
 @keyframes firefly { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.15; } }
 
+/* New Year fireworks: each burst opens, fades and rests. */
+.burst { opacity: 0; animation: burst 5.2s ease-out infinite; }
+@keyframes burst { 0% { opacity: 0; transform: scale(0.25); } 12% { opacity: 0.85; } 45%, 100% { opacity: 0; transform: scale(1.1); } }
+
 /* The big curved band behind the hero. */
 .arc {
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -43,4 +47,5 @@ body { background: var(--color-ink); color: var(--color-text); font-family: var(
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .glow, .firefly { animation: none; }
+  .burst { animation: none; opacity: 0.35; }
 }
