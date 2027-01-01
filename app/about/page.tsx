@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JoinTelegram } from "@/components/community/JoinTelegram";
 import { site } from "@/lib/config";
 import { Reveal } from "@/components/shared/Reveal";
 import Link from "next/link";
@@ -57,7 +58,7 @@ export default function AboutPage() {
         </Reveal>
         <Reveal>
           <h2 className="font-display text-3xl font-semibold tracking-tight">Contact</h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted">Questions, ideas or a bug to report? Write any time.</p>
+          <p className="mt-5 text-lg leading-relaxed text-muted">Questions, ideas or a bug to report? Write any time, or post it in our <JoinTelegram className="font-semibold text-text underline underline-offset-4 hover:text-lime">Telegram group</JoinTelegram>.</p>
           <a href={`mailto:${site.contactEmail}`} className="mt-6 inline-flex items-center gap-2 text-lg font-bold text-lime hover:underline">
             <Mail className="h-5 w-5" aria-hidden /> {site.contactEmail}
           </a>
@@ -71,6 +72,7 @@ export default function AboutPage() {
             <p><strong className="text-text">Testers.</strong> If you sign up to test an app, we save your email address, your name if you give it, and whether you joined. We give the address to Google Play, so that it lets you in, and use it only to write to you about the test. We delete it when the test is over, or earlier when you ask.</p>
             <p><strong className="text-text">This website.</strong> To count visits and downloads, the site records which page was opened, the site you came from, your country, and an anonymous id. The id is made from your connection and browser mixed with a secret that changes every day, so it can&apos;t identify you and can&apos;t follow you from one day to the next. Your IP address is not stored, and the site sets no tracking cookies.</p>
             <p><strong className="text-text">Support payments</strong> go through your own UPI app. This site never sees payment details.</p>
+            <p><strong className="text-text">Telegram group.</strong> Joining is up to you and happens in Telegram, under its own privacy policy. Other members see your Telegram name and what you post there.</p>
             <p>Questions about privacy: <a className="text-lime hover:underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
           </div>
         </section>

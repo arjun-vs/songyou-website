@@ -12,6 +12,10 @@ export const site = {
   },
 };
 
+/** The Lumo Labs group on Telegram, for requests and news of all apps. The same invite as in SongYou. */
+const invite = "0hbanL7LJ7g0OTM1";
+export const telegram = { invite, url: `https://t.me/+${invite}` };
+
 /** The closed test of Mimi Focus on Google Play. */
 export const mimiTest = {
   /** The "Join on Android/web" link from Play Console. Empty until the test is open: then the join step is hidden. */

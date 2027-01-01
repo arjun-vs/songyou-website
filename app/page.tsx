@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/shared/Button";
+import { TelegramGroup } from "@/components/community/TelegramGroup";
 import { Treat } from "@/components/support/Treat";
 import { CarMockup, PhoneMockup } from "@/components/shared/PhoneMockup";
 import { apps } from "@/lib/apps";
@@ -84,6 +85,8 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+      <TelegramGroup text="Our Telegram group is where you ask for a feature, report what does not work, and hear about new versions of SongYou and Mimi Focus first." />
 
       <section className="border-t border-line bg-ink-2 px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-6xl">

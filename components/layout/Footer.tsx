@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/config";
+import { JoinTelegram } from "@/components/community/JoinTelegram";
 import { Wordmark } from "@/components/shared/Wordmark";
 
 export default function Footer() {
@@ -25,6 +26,7 @@ export default function Footer() {
                 {l.href.startsWith("mailto:") ? <a href={l.href} className="hover:text-lime">{l.label}</a> : <Link href={l.href} className="hover:text-lime">{l.label}</Link>}
               </li>
             ))}
+            <li><JoinTelegram className="hover:text-lime">Telegram group</JoinTelegram></li>
           </ul>
         </div>
       </div>
