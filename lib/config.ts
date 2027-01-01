@@ -18,8 +18,10 @@ export const telegram = { invite, url: `https://t.me/+${invite}` };
 
 /** The closed test of Mimi Focus on Google Play. */
 export const mimiTest = {
-  /** The "Join on Android/web" link from Play Console. Empty until the test is open: then the join step is hidden. */
-  joinUrl: "",
+  /** Members of this Google Group may join the test. Anyone can join the group. */
+  groupUrl: "https://groups.google.com/g/mimi-focus-testers",
+  /** The "Join on the web" link from Play Console. */
+  joinUrl: "https://play.google.com/apps/testing/app.mimi.study",
 };
 
 /** A UPI payment link. Without an amount, the visitor types one in their UPI app. */
