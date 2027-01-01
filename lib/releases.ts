@@ -16,6 +16,11 @@ export type Release = {
   /** SHA-256 of the APK file, lowercase hex. The app checks it before installing an update. */
   sha256: string;
   /**
+   * Smaller files for one processor type each, in the same GitHub release. SongYou 1.0.1 and newer asks for
+   * its own with `abi`; older versions and the Download button get `apkFile`, which runs on every phone.
+   */
+  perAbi?: Partial<Record<Abi, ApkFile>>;
+  /**
    * Only for a special release: the words of the notification that the app (1.0.0 or newer) shows
    * once, by language code. English is needed; it stands in for a language that is missing.
    */
@@ -28,9 +33,34 @@ export type Release = {
   storage: { googleDrive: string } | { githubTag: string };
 };
 
+export type Abi = "arm64-v8a" | "armeabi-v7a";
+export type ApkFile = { apkFile: string; sizeBytes: number; sha256: string };
+
 type SpecialNews = { title: string; text: string };
 
 export const releases: Release[] = [
+  {
+    version: "1.0.1",
+    apkFile: "SongYou-v1.0.1.apk",
+    sizeBytes: 46_869_271,
+    sha256: "dd335665af8e8b2e4fd92f5f8960e576bb46a27ef79cb657dde5863444e3636a",
+    perAbi: {
+      "arm64-v8a": { apkFile: "SongYou-v1.0.1-arm64-v8a.apk", sizeBytes: 35_946_780, sha256: "5ba0fd452b401134be13d2bd950264143b65241d8e43d03f856233e00f5c5693" },
+      "armeabi-v7a": { apkFile: "SongYou-v1.0.1-armeabi-v7a.apk", sizeBytes: 30_320_632, sha256: "c45516f17244964faecbcdaded28d1cbb7d864d3527a1b34b7ace390d0275a95" },
+    },
+    releasedOn: "2027-01-01",
+    minAndroid: "Android 8.0 or newer",
+    storage: { githubTag: "songyou-v1.0.1" },
+    notes: [
+      "Much smaller: the download is less than half the size, and SongYou takes far less room on your phone.",
+      "Songs you heard lately now keep to a limit, and the oldest make way by themselves. Want to hear a song without internet? Download it. Your downloads are never removed.",
+      "Pick the language you want to hear on Home: one, some or all of yours.",
+      "Moods and My Mix fit better.",
+      "New Simple look: plain pages and fewer buttons. You find it in You, Look.",
+      "Join our Telegram group from the app to ask for features and hear about updates.",
+      "A short tour shows what is new after the update.",
+    ],
+  },
   {
     version: "1.0.0",
     apkFile: "SongYou-v1.0.0.apk",
@@ -67,15 +97,22 @@ export function findRelease(version: string) {
   return releases.find((r) => r.version === version);
 }
 
+/** The smaller file for `abi` when the release has one. */
+export function splitFor(release: Release, abi: string | null): { abi: Abi; file: ApkFile } | null {
+  if (abi !== "arm64-v8a" && abi !== "armeabi-v7a") return null;
+  const file = "githubTag" in release.storage ? release.perAbi?.[abi] : undefined;
+  return file ? { abi, file } : null;
+}
+
 /** Where the APK file actually lives. Only the download route sends people here. */
-export function assetUrl(release: Release): string | null {
+export function assetUrl(release: Release, apkFile = release.apkFile): string | null {
   if ("googleDrive" in release.storage) {
     const id = driveFileId(release.storage.googleDrive);
     if (!id) return null;
     // confirm=t skips Drive's "can't scan large files for viruses" page, so the download starts at once.
     return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
   }
-  return `https://github.com/${releasesRepo}/releases/download/${release.storage.githubTag}/${release.apkFile}`;
+  return `https://github.com/${releasesRepo}/releases/download/${release.storage.githubTag}/${apkFile}`;
 }
 
 /** The file id from a Drive share link (".../file/d/<id>/view", "...?id=<id>") or a bare id. */

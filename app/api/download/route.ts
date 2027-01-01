@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { findApp } from "@/lib/apps";
-import { assetUrl } from "@/lib/releases";
+import { assetUrl, splitFor } from "@/lib/releases";
 import { clientIp, country, isBot, rateLimited, record, referrerHost, visitorId } from "@/lib/analytics";
 
-/** GET /api/download[?app=id][&version=x.y.z]: counts the start, then sends the browser to the APK file. */
+/** GET /api/download[?app=id][&version=x.y.z][&abi=arm64-v8a]: counts the start, then sends the browser to the APK file. */
 export async function GET(request: NextRequest) {
   const asked = request.nextUrl.searchParams.get("version");
   const app = findApp(request.nextUrl.searchParams.get("app"));
   const release = asked ? app?.releases.find((r) => r.version === asked) : app?.releases[0];
-  const target = release ? assetUrl(release) : null;
+  const split = release ? splitFor(release, request.nextUrl.searchParams.get("abi")) : null;
+  const target = release ? assetUrl(release, split?.file.apkFile) : null;
   if (!app || !release || !target) {
     return NextResponse.redirect(new URL(app?.page ?? "/apps", request.url), 302);
   }
